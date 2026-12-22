@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .detect import Commit, parse_trailers
 from .gitio import default_range, normalize_range, read_commits
 from .policy import PRESETS, Policy, check
 
@@ -44,11 +45,31 @@ def cmd_check(args: argparse.Namespace) -> int:
         range_spec = default_range()
     range_spec = normalize_range(range_spec)
 
-    try:
-        commits = read_commits(range_spec)
-    except RuntimeError as exc:
-        print(f"aicontrib: {exc}", file=sys.stderr)
-        return 2
+    if args.commit_msg_file:
+        try:
+            message = Path(args.commit_msg_file).read_text(encoding="utf-8")
+        except OSError as exc:
+            print(f"aicontrib: {exc}", file=sys.stderr)
+            return 2
+        # Commit messages being edited may start with comment lines; drop them.
+        message = "\n".join(ln for ln in message.splitlines() if not ln.startswith("#"))
+        commits = [
+            Commit(
+                sha="",
+                author="",
+                committer="",
+                subject=message.splitlines()[0] if message.strip() else "",
+                body=message,
+                trailers=parse_trailers(message),
+            )
+        ]
+        range_spec = f"message:{args.commit_msg_file}"
+    else:
+        try:
+            commits = read_commits(range_spec)
+        except RuntimeError as exc:
+            print(f"aicontrib: {exc}", file=sys.stderr)
+            return 2
 
     body: str | None = None
     if args.pr_body:
@@ -142,6 +163,7 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--base", help="base ref; checks BASE..HEAD (same as passing the range)")
     c.add_argument("--pr-body", help="file containing the pull request description")
     c.add_argument("--pr-body-text", help="pull request description as a string")
+    c.add_argument("--commit-msg-file", help="check a single commit message file (pre-commit commit-msg stage)")
     c.add_argument("--config", help="path to .aicontrib.toml")
     c.add_argument("--mode", choices=list(PRESETS), help="override the configured preset")
     c.add_argument("--json", action="store_true", help="machine readable output")

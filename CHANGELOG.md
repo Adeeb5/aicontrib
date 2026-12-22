@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 - 2026-12-22
+
+- `check --commit-msg-file` lints a commit message file, so the pre-commit `commit-msg` hook works.
+
+
 ## 0.1.0 - 2026-12-22
 
 - First release.

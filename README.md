@@ -97,7 +97,7 @@ The PR description is read from the event payload automatically when `GITHUB_ACT
 ```yaml
 repos:
   - repo: https://github.com/Adeeb5/aicontrib
-    rev: v0.1.0
+    rev: v0.1.1
     hooks:
       - id: aicontrib
 ```

@@ -207,3 +207,20 @@ def test_bare_revision_checks_only_that_commit(repo, monkeypatch, capsys):
     assert normalize_range("HEAD") == "HEAD~1..HEAD"
     assert len(read_commits(normalize_range("HEAD"))) == 1
     assert len(read_commits(normalize_range("HEAD~1..HEAD"))) == 1
+
+
+def test_commit_msg_file_mode(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    msg = tmp_path / "COMMIT_EDITMSG"
+    msg.write_text("feat: thing\n\nAssisted-by: Claude:\n# Please enter the commit message\n", encoding="utf-8")
+    code = main(["check", "--commit-msg-file", str(msg), "--mode", "assisted-by-trailer"])
+    out = capsys.readouterr().out
+    assert code == 1 and "ASSISTED_BY_FORMAT" in out
+
+
+def test_commit_msg_file_clean(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    msg = tmp_path / "COMMIT_EDITMSG"
+    msg.write_text("feat: thing\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n", encoding="utf-8")
+    code = main(["check", "--commit-msg-file", str(msg), "--mode", "assisted-by-trailer"])
+    assert code == 0 and "ok" in capsys.readouterr().out
