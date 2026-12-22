@@ -1,0 +1,8 @@
+- id: aicontrib
+  name: aicontrib
+  description: Check the commit message against the project's AI disclosure policy
+  entry: aicontrib check
+  language: python
+  stages: [commit-msg]
+  pass_filenames: false
+  always_run: true

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aicontrib"
+version = "0.1.0"
+description = "Lint AI disclosures in commits and pull requests against your project's AI contribution policy."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Adeeb", email = "Adeeb5@users.noreply.github.com" }]
+keywords = ["ai", "policy", "git", "commits", "trailers", "pull-requests", "llm", "governance"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Adeeb5/aicontrib"
+Issues = "https://github.com/Adeeb5/aicontrib/issues"
+Changelog = "https://github.com/Adeeb5/aicontrib/blob/main/CHANGELOG.md"
+
+[project.scripts]
+aicontrib = "aicontrib.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aicontrib"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
