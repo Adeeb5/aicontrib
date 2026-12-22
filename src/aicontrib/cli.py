@@ -12,6 +12,7 @@ from . import __version__
 from .detect import Commit, parse_trailers
 from .gitio import default_range, normalize_range, read_commits
 from .policy import PRESETS, Finding, Policy, check
+from .preflight import GitHubClient, format_report, parse_repo, run_preflight
 
 
 def _pr_body_from_env() -> str | None:
@@ -162,6 +163,24 @@ def cmd_presets(_args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_preflight(args: argparse.Namespace) -> int:
+    try:
+        repo = parse_repo(args.repo)
+    except ValueError as exc:
+        print(f"aicontrib: {exc}", file=sys.stderr)
+        return 2
+    try:
+        report = run_preflight(GitHubClient(token=args.token), repo, args.issue)
+    except RuntimeError as exc:
+        print(f"aicontrib: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(report.as_dict(), indent=2))
+    else:
+        print(format_report(report))
+    return {"GO": 0, "CAUTION": 1}.get(report.verdict, 2)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="aicontrib",
@@ -189,6 +208,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     pr = sub.add_parser("presets", help="list available policy presets")
     pr.set_defaults(func=cmd_presets)
+
+    pf = sub.add_parser(
+        "preflight",
+        help="check whether a repository and issue are worth a pull request before writing code",
+    )
+    pf.add_argument("repo", help="repository as owner/repo or a github.com URL")
+    pf.add_argument("issue", nargs="?", type=int, help="issue number to check for claims and linked PRs")
+    pf.add_argument("--token", help="GitHub token (defaults to $GITHUB_TOKEN)")
+    pf.add_argument("--json", action="store_true", help="machine readable output")
+    pf.set_defaults(func=cmd_preflight)
     return p
 
 

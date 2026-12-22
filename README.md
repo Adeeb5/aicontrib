@@ -42,6 +42,30 @@ aicontrib: 1 error(s), 0 warning(s) in 3 commit(s), mode=assisted-by-trailer
 Exit code is `1` when there are errors, `0` otherwise. Use `--json` for machine-readable output,
 `--strict` to treat warnings as errors, and `GITHUB_ACTIONS=true` to get workflow annotations.
 
+## Preflight a repository before writing code
+
+`aicontrib preflight` reads a GitHub repository (and optionally an issue) and says whether a pull
+request is worth your time: `GO`, `CAUTION` or `STOP`.
+
+```bash
+aicontrib preflight mistralai/mistral-common 601
+aicontrib preflight https://github.com/study8677/repobrain 339 --json
+```
+
+It reports:
+
+- pull requests disabled, archived or missing repositories;
+- contributing docs that limit pull requests to collaborators;
+- the project's AI policy mapped to an `aicontrib` preset, with the exact lines it relied on;
+- CLA / DCO requirements, agent instruction files (`AGENTS.md`, `CLAUDE.md`) and rules that ask for
+  a maintainer to assign or approve first;
+- whether recent merged pull requests came from outside contributors;
+- whether the issue is closed, assigned, already referenced by an open pull request, claimed in a
+  comment, or if the reporter offered to send a patch.
+
+Set `GITHUB_TOKEN` (or pass `--token`) to raise the API rate limit. Exit codes: `0` GO, `1`
+CAUTION, `2` STOP or a usage/network error.
+
 ## Presets
 
 | Mode | What it enforces | Projects using a matching policy |
@@ -94,7 +118,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: Adeeb5/aicontrib@v0.2.0
+      - uses: Adeeb5/aicontrib@v0.3.0
         with:
           # optional: base: origin/main
           strict: "true"
@@ -112,7 +136,7 @@ The action reads the PR description from the event payload automatically when
 ```yaml
 repos:
   - repo: https://github.com/Adeeb5/aicontrib
-    rev: v0.2.0
+    rev: v0.3.0
     hooks:
       - id: aicontrib
 ```
