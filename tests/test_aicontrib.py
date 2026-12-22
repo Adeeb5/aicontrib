@@ -241,6 +241,7 @@ def test_body_and_commit_trailer_pass():
 
 def test_cli_strict_treats_warnings_as_errors(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     msg = tmp_path / "COMMIT_EDITMSG"
     msg.write_text("feat: thing\n\nAssisted-by: Claude:\n", encoding="utf-8")
     code = main(["check", "--commit-msg-file", str(msg), "--mode", "allow", "--strict"])
