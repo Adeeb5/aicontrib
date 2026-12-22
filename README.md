@@ -1,5 +1,9 @@
 # aicontrib
 
+[![CI](https://github.com/Adeeb5/aicontrib/actions/workflows/ci.yml/badge.svg)](https://github.com/Adeeb5/aicontrib/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/aicontrib.svg)](https://pypi.org/project/aicontrib/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
+
 Lint AI disclosures in commits and pull requests against your project's AI contribution policy.
 
 Many projects now require an `Assisted-by: Tool:Model` commit trailer, a disclosure in the PR
@@ -25,6 +29,7 @@ cd your-repo
 aicontrib init --mode assisted-by-trailer   # writes .aicontrib.toml
 aicontrib check                              # checks HEAD~1..HEAD
 aicontrib check origin/main..HEAD --pr-body pr.md
+cat pr.md | aicontrib check --pr-body -       # read the PR description from stdin
 ```
 
 Example output:
@@ -34,8 +39,8 @@ error: BODY_DISCLOSURE_MISSING: Commits declare AI involvement but the PR descri
 aicontrib: 1 error(s), 0 warning(s) in 3 commit(s), mode=assisted-by-trailer
 ```
 
-Exit code is `1` when there are errors, `0` otherwise. Use `--json` for machine-readable output and
-`GITHUB_ACTIONS=true` to get workflow annotations.
+Exit code is `1` when there are errors, `0` otherwise. Use `--json` for machine-readable output,
+`--strict` to treat warnings as errors, and `GITHUB_ACTIONS=true` to get workflow annotations.
 
 ## Presets
 
@@ -67,13 +72,15 @@ mode = "disclose-in-body"
 | --- | --- | --- |
 | `AI_FORBIDDEN` | error | AI attribution found while the project forbids AI-written work |
 | `TRAILER_NOT_ALLOWED` | error | Policy wants disclosure in the PR body, but a commit attributes the tool |
-| `ASSISTED_BY_MISSING` | error | Commit declares AI use somewhere (e.g. a "Generated with" footer) without the required trailer |
-| `ASSISTED_BY_FORMAT` | error/warning | Trailer value is not `Tool:Model` |
+| `ASSISTED_BY_MISSING` | error | Commit or PR declares AI use without the required `Assisted-by: Tool:Model` trailer |
+| `ASSISTED_BY_FORMAT` | error/warning | Trailer value is not `Tool:Model` (error in `assisted-by-trailer`, warning elsewhere) |
 | `BODY_DISCLOSURE_MISSING` | error | Commits declare AI involvement but the PR body does not disclose it |
 
 ## Use it in CI
 
 ### GitHub Actions
+
+Use the bundled composite action:
 
 ```yaml
 name: ai-policy
@@ -87,17 +94,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: pipx run aicontrib check --base origin/${{ github.base_ref }}
+      - uses: Adeeb5/aicontrib@v0.2.0
+        with:
+          # optional: base: origin/main
+          strict: "true"
 ```
 
-The PR description is read from the event payload automatically when `GITHUB_ACTIONS=true`.
+The action reads the PR description from the event payload automatically when
+`GITHUB_ACTIONS=true`. You can also run the CLI directly:
+
+```yaml
+      - run: pipx run aicontrib check --base origin/${{ github.base_ref }} --strict
+```
 
 ### pre-commit
 
 ```yaml
 repos:
   - repo: https://github.com/Adeeb5/aicontrib
-    rev: v0.1.1
+    rev: v0.2.0
     hooks:
       - id: aicontrib
 ```
@@ -107,6 +122,11 @@ repos:
 `aicontrib` can see declarations, not authorship. It cannot prove AI was not used in a commit with
 no trailer, and it does not call any model. The goal is to make honest disclosure easy to get right
 and cheap to verify.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for local development
+and disclosure expectations.
 
 ## Development
 

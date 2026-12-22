@@ -11,7 +11,7 @@ from pathlib import Path
 from . import __version__
 from .detect import Commit, parse_trailers
 from .gitio import default_range, normalize_range, read_commits
-from .policy import PRESETS, Policy, check
+from .policy import PRESETS, Finding, Policy, check
 
 
 def _pr_body_from_env() -> str | None:
@@ -73,13 +73,25 @@ def cmd_check(args: argparse.Namespace) -> int:
 
     body: str | None = None
     if args.pr_body:
-        body = Path(args.pr_body).read_text(encoding="utf-8")
+        if args.pr_body == "-":
+            body = sys.stdin.read()
+        else:
+            try:
+                body = Path(args.pr_body).read_text(encoding="utf-8")
+            except OSError as exc:
+                print(f"aicontrib: {exc}", file=sys.stderr)
+                return 2
     elif args.pr_body_text is not None:
         body = args.pr_body_text
     elif os.environ.get("GITHUB_ACTIONS") == "true":
         body = _pr_body_from_env()
 
     findings = check(commits, policy, body)
+    if args.strict:
+        findings = [
+            Finding("error", f.code, f.message, f.sha) if f.level == "warning" else f
+            for f in findings
+        ]
 
     if args.json:
         print(
@@ -161,12 +173,13 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("check", help="check commits (and a PR body) against the policy")
     c.add_argument("range", nargs="?", help="git revision range, e.g. origin/main..HEAD")
     c.add_argument("--base", help="base ref; checks BASE..HEAD (same as passing the range)")
-    c.add_argument("--pr-body", help="file containing the pull request description")
+    c.add_argument("--pr-body", help="file containing the pull request description (use - for stdin)")
     c.add_argument("--pr-body-text", help="pull request description as a string")
     c.add_argument("--commit-msg-file", help="check a single commit message file (pre-commit commit-msg stage)")
     c.add_argument("--config", help="path to .aicontrib.toml")
     c.add_argument("--mode", choices=list(PRESETS), help="override the configured preset")
     c.add_argument("--json", action="store_true", help="machine readable output")
+    c.add_argument("--strict", action="store_true", help="treat warnings as errors")
     c.set_defaults(func=cmd_check)
 
     i = sub.add_parser("init", help="write a .aicontrib.toml for this repository")

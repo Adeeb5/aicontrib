@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a false positive, false negative or crash in aicontrib
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the output you saw.
+      placeholder: "aicontrib check --mode assisted-by-trailer ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: aicontrib version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Policy configuration
+      description: Paste .aicontrib.toml or the relevant preset and a minimal commit message / PR body.
+      render: text

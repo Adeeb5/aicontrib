@@ -49,7 +49,6 @@ class Policy:
     forbid_attribution_trailers: bool = False
     require_assisted_by: bool = False
     require_body_disclosure: bool = True
-    allow_autonomous_agents: bool = True
     ignore_authors: list[str] = field(default_factory=list)
 
     @classmethod
@@ -66,7 +65,6 @@ class Policy:
             "forbid_attribution_trailers",
             "require_assisted_by",
             "require_body_disclosure",
-            "allow_autonomous_agents",
         ):
             if k in data:
                 setattr(self, k, bool(data[k]))
@@ -124,6 +122,7 @@ def check(commits: list[Commit], policy: Policy, pr_body: str | None = None) -> 
     findings: list[Finding] = []
     body_attrs = find_body_attributions(pr_body or "")
     ai_declared = False
+    assisted_seen = False
 
     for c in commits:
         if any(pat in c.author or pat in c.committer for pat in policy.ignore_authors):
@@ -145,6 +144,8 @@ def check(commits: list[Commit], policy: Policy, pr_body: str | None = None) -> 
             continue
 
         assisted = [a for a in attrs if a.kind == "assisted-by"]
+        if assisted:
+            assisted_seen = True
 
         if policy.forbid_attribution_trailers:
             for a in attrs:
@@ -199,6 +200,15 @@ def check(commits: list[Commit], policy: Policy, pr_body: str | None = None) -> 
                 Finding("error", "AI_FORBIDDEN", "The PR description declares AI involvement, which this project forbids.")
             )
         return findings
+
+    if policy.require_assisted_by and not assisted_seen and body_attrs:
+        findings.append(
+            Finding(
+                "error",
+                "ASSISTED_BY_MISSING",
+                "The PR description declares AI involvement but no commit has an 'Assisted-by: Tool:Model' trailer.",
+            )
+        )
 
     if policy.require_body_disclosure and pr_body is not None:
         if ai_declared and not body_discloses_ai(pr_body):

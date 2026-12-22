@@ -224,3 +224,34 @@ def test_commit_msg_file_clean(tmp_path, monkeypatch, capsys):
     msg.write_text("feat: thing\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n", encoding="utf-8")
     code = main(["check", "--commit-msg-file", str(msg), "--mode", "assisted-by-trailer"])
     assert code == 0 and "ok" in capsys.readouterr().out
+
+
+def test_body_only_attribution_requires_commit_trailer():
+    p = Policy.from_mode("assisted-by-trailer")
+    c = [commit("fix: typo\n\nSigned-off-by: Adeeb <a@b.c>\n")]
+    codes = [f.code for f in check(c, p, "Assisted-by: ClaudeCode:claude-sonnet-4-5")]
+    assert "ASSISTED_BY_MISSING" in codes
+
+
+def test_body_and_commit_trailer_pass():
+    p = Policy.from_mode("assisted-by-trailer")
+    c = [commit("x\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n")]
+    assert check(c, p, "Assisted-by: ClaudeCode:claude-sonnet-4-5") == []
+
+
+def test_cli_strict_treats_warnings_as_errors(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    msg = tmp_path / "COMMIT_EDITMSG"
+    msg.write_text("feat: thing\n\nAssisted-by: Claude:\n", encoding="utf-8")
+    code = main(["check", "--commit-msg-file", str(msg), "--mode", "allow", "--strict"])
+    out = capsys.readouterr().out
+    assert code == 1 and "error: ASSISTED_BY_FORMAT" in out
+
+
+def test_cli_pr_body_from_stdin(repo, monkeypatch, capsys):
+    import io
+
+    monkeypatch.chdir(repo)
+    monkeypatch.setattr(sys, "stdin", io.StringIO("I used Claude to draft this change."))
+    code = main(["check", "--mode", "assisted-by-trailer", "--pr-body", "-"])
+    assert code == 0 and "ok" in capsys.readouterr().out

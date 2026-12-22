@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -55,9 +56,6 @@ def read_commits(range_spec: str, cwd: Path | None = None) -> list[Commit]:
 def default_range(cwd: Path | None = None) -> str:
     """Range a CI job or local run should inspect when none is given."""
     cwd = cwd or Path.cwd()
-    base = ""
-    import os
-
     base = os.environ.get("AICONTRIB_BASE", "")
     if base:
         return f"{base}..HEAD"
