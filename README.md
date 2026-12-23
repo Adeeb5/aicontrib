@@ -6,6 +6,8 @@
 
 Lint AI disclosures in commits and pull requests against your project's AI contribution policy.
 
+![aicontrib checking a commit and PR description](docs/demo.gif)
+
 Many projects now require an `Assisted-by: Tool:Model` commit trailer, a disclosure in the PR
 description, or nothing at all. `aicontrib` checks that what contributors actually wrote follows the
 rule you picked, and it plugs into pre-commit and GitHub Actions.
