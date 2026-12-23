@@ -118,7 +118,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: Adeeb5/aicontrib@v0.3.0
+      - uses: Adeeb5/aicontrib@v0.3.1
         with:
           # optional: base: origin/main
           strict: "true"
@@ -136,7 +136,7 @@ The action reads the PR description from the event payload automatically when
 ```yaml
 repos:
   - repo: https://github.com/Adeeb5/aicontrib
-    rev: v0.3.0
+    rev: v0.3.1
     hooks:
       - id: aicontrib
 ```
