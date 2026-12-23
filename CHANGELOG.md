@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 - 2026-12-23
+
+- Preflight flags more claim phrasings in issue comments ("I'd like to work on this",
+  "I have a small fix ready", "May I open a PR?", "I can send a PR") and reporter
+  offers to send a patch ("Happy to open one PR", "I can send a PR with tests").
+
 ## 0.3.0 - 2026-12-22
 
 - Added `aicontrib preflight <owner/repo> [issue]` with `--json`: a GO/CAUTION/STOP verdict for a

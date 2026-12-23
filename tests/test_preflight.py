@@ -3,6 +3,8 @@ import base64
 import json
 import sys
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from aicontrib.cli import main  # noqa: E402
@@ -403,3 +405,41 @@ def test_unspecified_ai_policy_is_caution_without_preset():
     assert report.verdict == CAUTION
     assert report.suggested_mode is None
     assert any(c.code == "AI_POLICY_UNSPECIFIED" for c in report.checks)
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "I have a small fix with tests ready. May I open a PR?",
+        "Happy to open one PR with both fixes and parametrised tests if useful.",
+        "If it is wanted, I can send a PR with congruence tests.",
+    ],
+)
+def test_reporter_offering_patch_phrasings(body):
+    issue = {"state": "open", "user": {"login": "reporter"}, "assignees": [], "body": body}
+    report = run_preflight(FakeClient(base_routes(**{"/repos/o/r/issues/7": issue})), "o/r", 7)
+    assert any(c.code == "REPORTER_OFFERS_PATCH" for c in report.checks), body
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Are you already working on the PR? I can cover the config path too.",
+        "May I open a PR for this?",
+    ],
+)
+def test_comment_claim_phrasings(body):
+    comments = [{"user": {"login": "helper", "type": "User"}, "body": body}]
+    report = run_preflight(FakeClient(base_routes(**{"/repos/o/r/issues/7/comments": comments})), "o/r", 7)
+    assert any(c.code == "CLAIM_COMMENT" and "helper" in c.message for c in report.checks), body
+
+
+def test_claim_comment_with_ready_patch_is_flagged():
+    comments = [
+        {
+            "user": {"login": "gardemia-desing", "type": "User"},
+            "body": "Hi! I'd like to work on this one. I have a small change ready that recognizes a literal keyword.",
+        }
+    ]
+    report = run_preflight(FakeClient(base_routes(**{"/repos/o/r/issues/7/comments": comments})), "o/r", 7)
+    assert any(c.code == "CLAIM_COMMENT" and "gardemia-desing" in c.message for c in report.checks)

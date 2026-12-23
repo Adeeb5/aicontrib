@@ -1,3 +1,3 @@
 """aicontrib - lint AI disclosures in commits and pull requests against a project's policy."""
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"

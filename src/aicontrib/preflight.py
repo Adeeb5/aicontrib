@@ -104,6 +104,11 @@ CLAIM_COMMENT_PATTERNS = (
     r"\bplease assign\b",
     r"\bopened (?:a )?(?:pr|pull request)\b",
     r"\bpr (?:is )?(?:up|open|ready)\b",
+    r"\b(?:i )?can (?:send|open|submit|provide|file|cover)\b[^.\n]{0,40}\b(?:pr|pull request|patch)\b",
+    r"\bmay i (?:open|send|submit|file)\b",
+    r"\b(?:i(?:'m| am) )?(?:already )?working on (?:the|a) (?:fix|pr|pull request)\b",
+    r"\bi(?:'d| would) like to (?:work on|take|fix|handle|pick)\b",
+    r"\bi have a (?:small |working )?(?:fix|change|patch) ready\b",
 )
 
 OUTSIDE_ASSOCIATIONS = {"NONE", "FIRST_TIMER", "FIRST_TIME_CONTRIBUTOR", "CONTRIBUTOR"}
@@ -368,7 +373,9 @@ def check_issue(client, report: Report) -> None:
     if claimers:
         report.add("caution", "CLAIM_COMMENT", "A comment looks like a claim by " + ", ".join(sorted(set(filter(None, claimers)))) + "; read it before starting.")
     offers = re.compile(
-        r"\b(?:i(?:'ll| will)|i can|i could|i'd be happy to|happy to|can) (?:send|open|submit|provide) a (?:pr|pull request|patch)",
+        r"\b(?:i(?:'ll| will)|i can|i could|i'd be happy to|happy to|can)\s+"
+        r"(?:send|open|submit|provide|file|cover)\b[^.\n]{0,30}\b(?:pr|pull request|patch)\b"
+        r"|\bmay i\s+(?:open|send|submit|file)\b[^.\n]{0,30}\b(?:pr|pull request|patch)\b",
         re.IGNORECASE,
     )
     if author and offers.search(issue.get("body") or ""):
