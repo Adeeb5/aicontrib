@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 
 from . import __version__, registry
+from . import sarif as sarif_mod
+from .comment import cmd_comment
 from .detect import Commit, parse_trailers
 from .gitio import default_range, normalize_range, read_commits
 from .policy import PRESETS, Finding, Policy, check
@@ -94,37 +96,53 @@ def cmd_check(args: argparse.Namespace) -> int:
             for f in findings
         ]
 
-    if args.json:
-        print(
-            json.dumps(
-                {
-                    "ok": not any(f.level == "error" for f in findings),
-                    "mode": policy.mode,
-                    "range": range_spec,
-                    "commits_checked": len(commits),
-                    "findings": [f.as_dict() for f in findings],
-                },
-                indent=2,
-            )
+    report = {
+        "ok": not any(f.level == "error" for f in findings),
+        "mode": policy.mode,
+        "range": range_spec,
+        "commits_checked": len(commits),
+        "findings": [f.as_dict() for f in findings],
+    }
+    fmt = "json" if args.json else args.format
+    if args.json and args.format == "sarif":
+        print("aicontrib: --json and --format sarif are mutually exclusive", file=sys.stderr)
+        return 2
+    output = None
+    if fmt == "json":
+        output = json.dumps(report, indent=2)
+    elif fmt == "sarif":
+        output = sarif_mod.dumps(
+            sarif_mod.to_sarif(findings, mode=policy.mode, version=__version__, range_spec=range_spec)
         )
     else:
         gh = os.environ.get("GITHUB_ACTIONS") == "true"
+        lines = []
         for f in findings:
             if gh:
                 cmd = "error" if f.level == "error" else "warning"
                 where = f" commit={f.sha[:12]}" if f.sha else ""
-                print(f"::{cmd} title=aicontrib({f.code})::{f.message}{where}")
+                lines.append(f"::{cmd} title=aicontrib({f.code})::{f.message}{where}")
             else:
                 where = f" [{f.sha[:8]}]" if f.sha else ""
-                print(f"{f.level}: {f.code}: {f.message}{where}")
+                lines.append(f"{f.level}: {f.code}: {f.message}{where}")
         if not findings:
-            print(f"aicontrib: ok ({len(commits)} commit(s) checked, mode={policy.mode})")
+            lines.append(f"aicontrib: ok ({len(commits)} commit(s) checked, mode={policy.mode})")
         else:
             errors = sum(1 for f in findings if f.level == "error")
             warnings = len(findings) - errors
-            print(
+            lines.append(
                 f"aicontrib: {errors} error(s), {warnings} warning(s) in {len(commits)} commit(s), mode={policy.mode}"
             )
+        output = "\n".join(lines)
+
+    if args.output:
+        target = Path(args.output)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(output + "\n", encoding="utf-8")
+        if fmt == "text":
+            print(output)
+    else:
+        print(output)
     return 1 if any(f.level == "error" for f in findings) else 0
 
 
@@ -288,7 +306,14 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--commit-msg-file", help="check a single commit message file (pre-commit commit-msg stage)")
     c.add_argument("--config", help="path to .aicontrib.toml")
     c.add_argument("--mode", choices=list(PRESETS), help="override the configured preset")
-    c.add_argument("--json", action="store_true", help="machine readable output")
+    c.add_argument("--json", action="store_true", help="machine readable output (same as --format json)")
+    c.add_argument(
+        "--format",
+        choices=["text", "json", "sarif"],
+        default="text",
+        help="output format; sarif is SARIF 2.1.0 for GitHub code scanning",
+    )
+    c.add_argument("--output", metavar="PATH", help="write the report to PATH as well (or instead of stdout for json/sarif)")
     c.add_argument("--strict", action="store_true", help="treat warnings as errors")
     c.set_defaults(func=cmd_check)
 
@@ -336,6 +361,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     pschema = psub.add_parser("schema", help="print the JSON Schema for registry entries")
     pschema.set_defaults(func=cmd_policy)
+
+    cm = sub.add_parser("comment", help="post or update the aicontrib pull request comment from a check report")
+    cm.add_argument("--report", required=True, help="JSON report written by 'aicontrib check --format json --output'")
+    cm.add_argument("--pr", type=int, help="pull request number (default: read from the GitHub Actions event or GITHUB_REF)")
+    cm.add_argument("--repo", help="owner/repo (default: $GITHUB_REPOSITORY)")
+    cm.add_argument("--token", help="GitHub token (default: $GITHUB_TOKEN)")
+    cm.set_defaults(func=cmd_comment)
     return p
 
 

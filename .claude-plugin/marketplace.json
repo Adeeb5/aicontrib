@@ -1,0 +1,17 @@
+{
+  "name": "aicontrib",
+  "owner": {
+    "name": "Adeeb",
+    "url": "https://github.com/Adeeb5"
+  },
+  "metadata": {
+    "description": "Claude Code plugin for aicontrib: read a repository's AI contribution policy and write compliant commit and PR disclosure text before pushing."
+  },
+  "plugins": [
+    {
+      "name": "aicontrib",
+      "source": "./integrations/claude-code/aicontrib",
+      "description": "Preflight a repository and issue, look up its AI policy, compose Assisted-by text and check a draft commit or PR description before pushing."
+    }
+  ]
+}

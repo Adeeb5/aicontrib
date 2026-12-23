@@ -1,0 +1,9 @@
+# Add this block to ~/.codex/config.toml (or <repo>/.codex/config.toml)
+# after `pip install aicontrib`. Codex launches the MCP server over stdio.
+[mcp_servers.aicontrib]
+command = "aicontrib-mcp"
+args = []
+
+# Optional: a GitHub token raises the preflight_repository API rate limit.
+# [mcp_servers.aicontrib.env]
+# GITHUB_TOKEN = "ghp_..."

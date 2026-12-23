@@ -14,7 +14,7 @@ inputs:
     required: false
     default: ""
   mode:
-    description: Override the policy preset (allow, assisted-by-trailer, disclose-in-body, forbid)
+    description: Override the policy preset (allow, assisted-by-trailer, disclose, disclose-in-body, forbid)
     required: false
     default: ""
   pr-body:
@@ -25,6 +25,18 @@ inputs:
     description: Treat warnings as errors ("true" or "false")
     required: false
     default: "false"
+  comment:
+    description: Post or update a pull request comment with the findings ("true" or "false"); needs pull-requests write permission
+    required: false
+    default: "false"
+  sarif:
+    description: Write aicontrib.sarif (SARIF 2.1.0) and upload it to GitHub code scanning ("true" or "false"); needs security-events write permission
+    required: false
+    default: "false"
+outputs:
+  sarif-file:
+    description: Path to the generated SARIF file when the sarif input is enabled
+    value: ${{ steps.check.outputs.sarif-file }}
 runs:
   using: composite
   steps:
@@ -36,6 +48,7 @@ runs:
       shell: bash
       run: python -m pip install --quiet "${{ github.action_path }}"
     - name: Check AI disclosure policy
+      id: check
       shell: bash
       env:
         AICONTRIB_INPUT_BASE: ${{ inputs.base }}
@@ -43,7 +56,11 @@ runs:
         AICONTRIB_INPUT_MODE: ${{ inputs.mode }}
         AICONTRIB_INPUT_PR_BODY: ${{ inputs.pr-body }}
         AICONTRIB_INPUT_STRICT: ${{ inputs.strict }}
+        AICONTRIB_INPUT_COMMENT: ${{ inputs.comment }}
+        AICONTRIB_INPUT_SARIF: ${{ inputs.sarif }}
+        GITHUB_TOKEN: ${{ github.token }}
       run: |
+        set -uo pipefail
         if [ -n "$AICONTRIB_INPUT_BASE" ]; then
           base="$AICONTRIB_INPUT_BASE"
         elif [ -n "${GITHUB_BASE_REF:-}" ]; then
@@ -56,4 +73,26 @@ runs:
         if [ -n "$AICONTRIB_INPUT_MODE" ]; then args+=(--mode "$AICONTRIB_INPUT_MODE"); fi
         if [ -n "$AICONTRIB_INPUT_PR_BODY" ]; then args+=(--pr-body "$AICONTRIB_INPUT_PR_BODY"); fi
         if [ "$AICONTRIB_INPUT_STRICT" = "true" ]; then args+=(--strict); fi
+
         aicontrib "${args[@]}"
+        status=$?
+
+        if [ "$AICONTRIB_INPUT_COMMENT" = "true" ]; then
+          report="${RUNNER_TEMP:-/tmp}/aicontrib-report.json"
+          aicontrib "${args[@]}" --format json --output "$report" >/dev/null || true
+          aicontrib comment --report "$report" || echo "::warning title=aicontrib::could not post the pull request comment"
+        fi
+
+        if [ "$AICONTRIB_INPUT_SARIF" = "true" ]; then
+          sarif_file="$GITHUB_WORKSPACE/aicontrib.sarif"
+          aicontrib "${args[@]}" --format sarif --output "$sarif_file" >/dev/null || true
+          echo "sarif-file=$sarif_file" >> "$GITHUB_OUTPUT"
+        fi
+
+        exit "$status"
+    - name: Upload SARIF to GitHub code scanning
+      if: inputs.sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ github.workspace }}/aicontrib.sarif
+        category: aicontrib

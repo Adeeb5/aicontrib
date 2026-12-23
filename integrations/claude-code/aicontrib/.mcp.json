@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aicontrib": {
+      "command": "aicontrib-mcp",
+      "args": []
+    }
+  }
+}

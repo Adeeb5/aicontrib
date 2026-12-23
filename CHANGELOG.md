@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.0 - 2026-12-23
+
+- **Agent-native**: new `aicontrib-mcp` console script, a zero-dependency Model Context Protocol
+  server over stdio (newline-delimited JSON-RPC 2.0). Tools: `preflight_repository`,
+  `lookup_policy`, `compose_disclosure` and `check_disclosure`, each returning text content plus
+  structured content.
+- **Claude Code plugin** in `integrations/claude-code/aicontrib/` with a `.claude-plugin/plugin.json`
+  manifest, `.mcp.json` server config and an `aicontrib-policy` skill; marketplace manifest at
+  `.claude-plugin/marketplace.json`.
+- **Codex integration** in `integrations/codex/`: `config.toml.example` MCP server block,
+  `AGENTS.md` workflow snippet and README.
+- **SARIF 2.1.0 output**: `aicontrib check --format sarif` (and `--output PATH`) with one rule per
+  finding code, ready for GitHub code scanning.
+- **Pull request comment mode**: `aicontrib comment --report report.json` creates or updates one
+  marker-tagged comment from a `check --format json --output` report, using the GitHub event
+  payload for the PR number.
+- Composite action gains `comment` and `sarif` inputs, a `sarif-file` output and a code scanning
+  upload step.
+- Tests: 158 (was 114), including MCP protocol round trips, a subprocess stdio test, SARIF shape,
+  comment upsert logic and integration file validation.
+
 ## 0.4.0 - 2026-12-23
 
 - **Policy registry**: 18 curated project policies in `src/aicontrib/registry/*.json` with a JSON

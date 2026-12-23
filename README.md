@@ -19,7 +19,7 @@ rule you picked, and it plugs into pre-commit and GitHub Actions.
 ## Install
 
 ```bash
-pip install aicontrib        # or: uvx aicontrib, pipx run aicontrib
+pip install aicontrib        # also installs aicontrib-mcp; or: uvx aicontrib, pipx run aicontrib
 ```
 
 ## Quick start
@@ -89,6 +89,57 @@ the project changed its policy. Run it on a schedule to keep the registry honest
 To add a project, copy an existing entry in `src/aicontrib/registry/`, quote a sentence from the
 policy verbatim, and run `aicontrib policy verify <id>` before opening the pull request.
 
+## Agent-native: MCP server, Claude Code and Codex
+
+`pip install aicontrib` also installs `aicontrib-mcp`, a zero-dependency Model Context Protocol
+server over stdio (newline-delimited JSON-RPC). Coding agents can check a repository before they
+spend tokens on it, look up its policy, compose disclosure text and lint their draft commit and PR
+description before pushing.
+
+| Tool | Purpose |
+| --- | --- |
+| `preflight_repository` | GO / CAUTION / STOP for a repository and issue before writing code |
+| `lookup_policy` | Published policy from the registry: preset, verbatim quote, `.aicontrib.toml` |
+| `compose_disclosure` | Exact commit trailer and PR body line for a preset |
+| `check_disclosure` | Check a draft commit message or PR description, with findings |
+
+Try it by hand:
+
+```bash
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | aicontrib-mcp
+```
+
+Set `GITHUB_TOKEN` in the server environment to raise the GitHub API rate limit for
+`preflight_repository`.
+
+### Claude Code
+
+The Claude Code plugin lives in [`integrations/claude-code/aicontrib`](integrations/claude-code/aicontrib)
+and is published through the marketplace manifest in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
+It wires the MCP server and an `aicontrib-policy` skill that tells the agent to preflight, look up
+the policy, compose disclosure and check the draft before pushing.
+
+```text
+/plugin marketplace add Adeeb5/aicontrib
+/plugin install aicontrib@aicontrib
+```
+
+Or add the server without the plugin: `claude mcp add aicontrib -- aicontrib-mcp`.
+
+### Codex
+
+Codex reads stdio MCP servers from `config.toml`. Copy the block from
+[`integrations/codex/config.toml.example`](integrations/codex/config.toml.example):
+
+```toml
+[mcp_servers.aicontrib]
+command = "aicontrib-mcp"
+args = []
+```
+
+and append the workflow block in [`integrations/codex/AGENTS.md`](integrations/codex/AGENTS.md) to
+your `AGENTS.md` so Codex calls the tools before writing code and before pushing.
+
 ## Presets
 
 | Mode | What it enforces | Projects using a matching policy |
@@ -142,7 +193,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: Adeeb5/aicontrib@v0.4.0
+      - uses: Adeeb5/aicontrib@v0.5.0
         with:
           # optional: base: origin/main
           strict: "true"
@@ -155,12 +206,37 @@ The action reads the PR description from the event payload automatically when
       - run: pipx run aicontrib check --base origin/${{ github.base_ref }} --strict
 ```
 
+### SARIF and pull request comments
+
+`aicontrib check --format sarif` emits SARIF 2.1.0 for GitHub code scanning, with one rule per
+finding code:
+
+```bash
+aicontrib check --base origin/main --format sarif --output aicontrib.sarif
+```
+
+The action can upload that file and keep a single PR comment up to date (found by an HTML marker,
+so re-runs update the same comment instead of spamming):
+
+```yaml
+permissions:
+  contents: read
+  pull-requests: write       # for the comment input
+  security-events: write     # for the sarif input
+# ...
+      - uses: Adeeb5/aicontrib@v0.5.0
+        with:
+          strict: "true"
+          comment: "true"    # or run `aicontrib comment --report report.json` yourself
+          sarif: "true"      # also exposed as the sarif-file output
+```
+
 ### pre-commit
 
 ```yaml
 repos:
   - repo: https://github.com/Adeeb5/aicontrib
-    rev: v0.4.0
+    rev: v0.5.0
     hooks:
       - id: aicontrib
 ```
