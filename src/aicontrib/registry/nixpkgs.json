@@ -1,0 +1,17 @@
+{
+  "id": "nixpkgs",
+  "name": "Nixpkgs",
+  "preset": "assisted-by-trailer",
+  "repos": [
+    "NixOS/nixpkgs"
+  ],
+  "urls": [
+    "https://nixos.org/"
+  ],
+  "policy": {
+    "url": "https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md",
+    "quote": "In the case of LLM‐based AI tooling used for commits, this **must** be in the form of an `Assisted-by:` Git commit trailer, including at least the tool name and the primary model name and version used for the contribution.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "Responsible person in the loop; disclosure of non-trivial automation/AI use; LLM-written prose is not allowed in comments, issues or PR descriptions."
+}

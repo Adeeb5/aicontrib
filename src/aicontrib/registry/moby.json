@@ -1,0 +1,17 @@
+{
+  "id": "moby",
+  "name": "Moby",
+  "preset": "disclose-in-body",
+  "repos": [
+    "moby/moby"
+  ],
+  "urls": [
+    "https://mobyproject.org/"
+  ],
+  "policy": {
+    "url": "https://github.com/moby/.github/blob/main/AI_POLICY.md",
+    "quote": "Disclosure belongs in the PR description, not the commit message.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "Shared Moby/Docker AI usage policy: disclose the tool and roughly how much of the work it did; no AI attribution trailer; a human reviews everything before posting."
+}

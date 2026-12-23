@@ -8,7 +8,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import __version__
+from . import __version__, registry
 from .detect import Commit, parse_trailers
 from .gitio import default_range, normalize_range, read_commits
 from .policy import PRESETS, Finding, Policy, check
@@ -181,6 +181,97 @@ def cmd_preflight(args: argparse.Namespace) -> int:
     return {"GO": 0, "CAUTION": 1}.get(report.verdict, 2)
 
 
+def _select_policy_entries(args: argparse.Namespace):
+    entries = registry.load_entries()
+    queries = list(getattr(args, "queries", None) or [])
+    if getattr(args, "query", None):
+        queries.append(args.query)
+    if not queries:
+        return entries, []
+    missing = []
+    selected = []
+    seen = set()
+    for query in queries:
+        matches = registry.find_entries(entries, query)
+        if not matches:
+            missing.append(query)
+        for entry in matches:
+            if entry["id"] not in seen:
+                seen.add(entry["id"])
+                selected.append(entry)
+    return selected, missing
+
+
+def cmd_policy(args: argparse.Namespace) -> int:
+    action = args.policy_command
+    if action == "schema":
+        print(json.dumps(registry.schema(), indent=2))
+        return 0
+
+    entries, missing = _select_policy_entries(args)
+    if missing:
+        for query in missing:
+            print(f"aicontrib: no policy in the registry matches {query!r}", file=sys.stderr)
+        return 2
+
+    if action == "list":
+        if args.json:
+            print(json.dumps(entries, indent=2))
+        else:
+            for entry in entries:
+                targets = ", ".join(entry.get("repos", []) + entry.get("orgs", []))
+                print(f"{entry['id']:<18} {entry['preset']:<20} {entry['name']} ({targets})")
+        return 0
+
+    if action == "show":
+        matches = entries
+        if args.json:
+            payload = matches[0] if len(matches) == 1 else matches
+            print(json.dumps(payload, indent=2))
+        elif args.toml:
+            print("\n".join(registry.to_toml(e) for e in matches).rstrip() + "\n", end="")
+        else:
+            print("\n\n".join(registry.render_entry(e) for e in matches))
+        return 0
+
+    if action == "export":
+        if len(entries) != 1:
+            print(
+                f"aicontrib: export needs exactly one matching policy, got {len(entries)}",
+                file=sys.stderr,
+            )
+            return 2
+        target = Path(args.out)
+        if target.exists() and not args.force:
+            print(f"aicontrib: {target} already exists (use --force to overwrite)", file=sys.stderr)
+            return 2
+        target.write_text(registry.to_toml(entries[0]), encoding="utf-8")
+        print(f"aicontrib: wrote {target} from registry entry {entries[0]['id']} (mode={entries[0]['preset']})")
+        return 0
+
+    if action == "verify":
+        results = []
+        for entry in entries:
+            problems = registry.verify_entry(entry)
+            results.append({"id": entry["id"], "ok": not problems, "problems": problems})
+        ok = all(r["ok"] for r in results)
+        if args.json:
+            print(json.dumps({"ok": ok, "checked": len(results), "entries": results}, indent=2))
+        else:
+            for r in results:
+                if r["ok"]:
+                    print(f"{r['id']}: ok")
+                else:
+                    for problem in r["problems"]:
+                        print(f"{r['id']}: STALE - {problem}")
+            bad = sum(1 for r in results if not r["ok"])
+            print(f"aicontrib: {len(results) - bad}/{len(results)} registry entries verified")
+        return 0 if ok else 1
+
+    print(f"aicontrib: unknown policy command {action!r}", file=sys.stderr)
+    return 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="aicontrib",
@@ -218,6 +309,33 @@ def build_parser() -> argparse.ArgumentParser:
     pf.add_argument("--token", help="GitHub token (defaults to $GITHUB_TOKEN)")
     pf.add_argument("--json", action="store_true", help="machine readable output")
     pf.set_defaults(func=cmd_preflight)
+
+    pol = sub.add_parser("policy", help="policy registry: list, show, export and verify project policies")
+    psub = pol.add_subparsers(dest="policy_command", required=True)
+
+    pl = psub.add_parser("list", help="list registry entries")
+    pl.add_argument("--json", action="store_true", help="machine readable output")
+    pl.set_defaults(func=cmd_policy)
+
+    ps = psub.add_parser("show", help="show the policy for a project, repository, organization or id")
+    ps.add_argument("queries", nargs="+", metavar="query", help="project id, name, owner/repo or organization")
+    ps.add_argument("--json", action="store_true", help="machine readable output")
+    ps.add_argument("--toml", action="store_true", help="print a ready-to-use .aicontrib.toml")
+    ps.set_defaults(func=cmd_policy)
+
+    pe = psub.add_parser("export", help="write .aicontrib.toml for a registry policy")
+    pe.add_argument("queries", nargs="+", metavar="query", help="project id, name, owner/repo or organization")
+    pe.add_argument("--out", default=".aicontrib.toml", help="output path (default: .aicontrib.toml)")
+    pe.add_argument("-f", "--force", action="store_true", help="overwrite an existing file")
+    pe.set_defaults(func=cmd_policy)
+
+    pv = psub.add_parser("verify", help="re-fetch policy sources and check each quote is still present")
+    pv.add_argument("queries", nargs="*", help="ids, names, repos or orgs to verify (default: all)")
+    pv.add_argument("--json", action="store_true", help="machine readable output")
+    pv.set_defaults(func=cmd_policy)
+
+    pschema = psub.add_parser("schema", help="print the JSON Schema for registry entries")
+    pschema.set_defaults(func=cmd_policy)
     return p
 
 

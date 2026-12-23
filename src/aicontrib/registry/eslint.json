@@ -1,0 +1,17 @@
+{
+  "id": "eslint",
+  "name": "ESLint",
+  "preset": "disclose",
+  "repos": [
+    "eslint/eslint"
+  ],
+  "urls": [
+    "https://eslint.org/"
+  ],
+  "policy": {
+    "url": "https://eslint.org/docs/latest/contribute/ai-policy",
+    "quote": "If you use AI to generate an issue or a pull request, you must clearly disclose this in your submission.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "AI-generated PRs are only considered for accepted issues; a human must respond to maintainer feedback."
+}

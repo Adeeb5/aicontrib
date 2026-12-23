@@ -66,12 +66,36 @@ It reports:
 Set `GITHUB_TOKEN` (or pass `--token`) to raise the API rate limit. Exit codes: `0` GO, `1`
 CAUTION, `2` STOP or a usage/network error.
 
+## Policy registry
+
+`aicontrib` ships a curated registry of published AI contribution policies: one JSON file per
+project with the preset it maps to, the source URL, a verbatim quote and the date it was
+retrieved. The schema is in [`src/aicontrib/registry/schema.json`](src/aicontrib/registry/schema.json).
+
+```bash
+aicontrib policy list                       # all projects and their presets
+aicontrib policy show mastodon              # id, project name, repo or org all resolve
+aicontrib policy show nextcloud/server --toml
+aicontrib policy export nixpkgs --out .aicontrib.toml
+aicontrib policy verify                     # re-fetch every source, check the quote is still there
+```
+
+`policy export` writes a ready-to-use `.aicontrib.toml` with the source URL, quote and retrieval
+date in the comments, so the configuration can be audited later. `policy verify` is the provenance
+check: it fetches each policy source (GitHub blob URLs are read through
+`raw.githubusercontent.com`) and fails when a quote no longer appears, which is your signal that
+the project changed its policy. Run it on a schedule to keep the registry honest.
+
+To add a project, copy an existing entry in `src/aicontrib/registry/`, quote a sentence from the
+policy verbatim, and run `aicontrib policy verify <id>` before opening the pull request.
+
 ## Presets
 
 | Mode | What it enforces | Projects using a matching policy |
 | --- | --- | --- |
-| `allow` | Nothing; warns only when an `Assisted-by` value looks incomplete | Valkey, Debian (GR 2026) |
-| `assisted-by-trailer` | Commits that declare AI use must carry `Assisted-by: Tool:Model`; the PR description must disclose AI use | Mastodon, Nextcloud, Nixpkgs, Stan, Elixir |
+| `allow` | Nothing; warns only when an `Assisted-by` value looks incomplete | Valkey, Debian (GR 2026), Podman, systemd |
+| `assisted-by-trailer` | Commits that declare AI use must carry `Assisted-by: Tool:Model`; the PR description must disclose AI use | Mastodon, Nextcloud, Nixpkgs, Elixir |
+| `disclose` | Disclosure required in the PR body or text; commit trailers are optional | OpenTelemetry, Caddy, ESLint, Julia, Stan, WordPress |
 | `disclose-in-body` | Disclosure lives in the PR description; commit trailers must not attribute the tool | Docker, Moby |
 | `forbid` | Any AI declaration in commits or the PR description is an error | Syncthing, DNSCrypt doh-server, Pallets |
 
@@ -118,7 +142,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: Adeeb5/aicontrib@v0.3.1
+      - uses: Adeeb5/aicontrib@v0.4.0
         with:
           # optional: base: origin/main
           strict: "true"
@@ -136,7 +160,7 @@ The action reads the PR description from the event payload automatically when
 ```yaml
 repos:
   - repo: https://github.com/Adeeb5/aicontrib
-    rev: v0.3.1
+    rev: v0.4.0
     hooks:
       - id: aicontrib
 ```

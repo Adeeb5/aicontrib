@@ -86,7 +86,7 @@ def test_classify_ai_policy_detects_disclosure_rule():
     mode, evidence = classify_ai_policy(
         "If you used an AI tool you must disclose this in the PR description.\n"
     )
-    assert mode == "disclose-in-body"
+    assert mode == "disclose"
     assert evidence
 
 

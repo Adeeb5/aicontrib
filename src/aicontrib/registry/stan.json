@@ -1,0 +1,17 @@
+{
+  "id": "stan",
+  "name": "Stan",
+  "preset": "disclose",
+  "repos": [
+    "stan-dev/stan"
+  ],
+  "urls": [
+    "https://mc-stan.org/"
+  ],
+  "policy": {
+    "url": "https://github.com/stan-dev/stan/wiki/AI-Contribution-Policy",
+    "quote": "To maintain transparency and trust within our community, contributors are required to disclose whether AI tools were used in preparing their contribution.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "Mandatory AI use disclosure; DCO 1.1; no fully automated or agentic submissions."
+}

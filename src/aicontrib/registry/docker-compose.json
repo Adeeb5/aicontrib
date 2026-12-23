@@ -1,0 +1,17 @@
+{
+  "id": "docker-compose",
+  "name": "Docker Compose",
+  "preset": "disclose-in-body",
+  "repos": [
+    "docker/compose"
+  ],
+  "urls": [
+    "https://docs.docker.com/compose/"
+  ],
+  "policy": {
+    "url": "https://github.com/docker/compose/blob/main/AI_POLICY.md",
+    "quote": "Disclosure belongs in the PR description, not the commit message.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "Shared Moby/Docker AI usage policy: disclose the tool and roughly how much of the work it did; no AI attribution trailer; a human reviews everything before posting."
+}

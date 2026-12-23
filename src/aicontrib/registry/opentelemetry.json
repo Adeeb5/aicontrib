@@ -1,0 +1,17 @@
+{
+  "id": "opentelemetry",
+  "name": "OpenTelemetry",
+  "preset": "disclose",
+  "orgs": [
+    "open-telemetry"
+  ],
+  "urls": [
+    "https://opentelemetry.io/"
+  ],
+  "policy": {
+    "url": "https://github.com/open-telemetry/community/blob/main/policies/genai.md",
+    "quote": "To help foster transparency and collaboration, a human who contributes content that was primarily created by generative AI tools should freely and openly disclose this fact.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "Disclosure is requested when GenAI generates the bulk of a contribution; an Assisted-by: commit trailer is the recommended method. Maintainers may close AI-generated contributions at their discretion."
+}

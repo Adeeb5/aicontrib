@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 - 2026-12-23
+
+- **Policy registry**: 18 curated project policies in `src/aicontrib/registry/*.json` with a JSON
+  Schema (`schema.json`), each carrying the source URL, a verbatim quote and a retrieval date.
+- New `aicontrib policy` commands: `list`, `show [--json|--toml]`, `export --out .aicontrib.toml`,
+  `verify` (re-fetches sources and reports stale quotes; exit 1 when a policy changed) and `schema`.
+- New `disclose` preset for projects that require disclosure in text but leave commit trailers
+  optional (OpenTelemetry, Caddy, ESLint, Julia, Stan, WordPress). `disclose-in-body` stays for
+  projects that forbid AI attribution trailers (Docker, Moby). Preflight classification now tells
+  the two apart.
+- Tests: 114 (was 71), including registry validation, lookup, TOML round-trips and verification.
+
 ## 0.3.1 - 2026-12-23
 
 - Preflight flags more claim phrasings in issue comments ("I'd like to work on this",

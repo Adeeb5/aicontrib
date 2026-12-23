@@ -1,0 +1,17 @@
+{
+  "id": "mastodon",
+  "name": "Mastodon",
+  "preset": "assisted-by-trailer",
+  "repos": [
+    "mastodon/mastodon"
+  ],
+  "urls": [
+    "https://joinmastodon.org/"
+  ],
+  "policy": {
+    "url": "https://github.com/mastodon/.github/blob/main/AI_POLICY.md",
+    "quote": "If AI was used to generate a significant portion of your contribution (i.e. beyond simple autocomplete), we require you to **disclose it** in the Pull Request description.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "AI-assisted contributions are generally not encouraged; PR disclosure plus an Assisted-by: commit trailer; autonomous AI agents may not submit PRs or post comments."
+}

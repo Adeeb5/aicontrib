@@ -1,0 +1,17 @@
+{
+  "id": "debian",
+  "name": "Debian",
+  "preset": "allow",
+  "orgs": [
+    "debian"
+  ],
+  "urls": [
+    "https://www.debian.org/"
+  ],
+  "policy": {
+    "url": "https://www.debian.org/vote/2026/vote_002",
+    "quote": "We enourage our contributors to disclose whether a contribution was made with AI assitance, but do not require them to do so.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "General Resolution 2026 option 5 (Responsible Use of Generative AI) won: neither endorses nor prohibits generative AI; disclosure encouraged, not required."
+}

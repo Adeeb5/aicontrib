@@ -1,0 +1,17 @@
+{
+  "id": "wordpress",
+  "name": "WordPress",
+  "preset": "disclose",
+  "orgs": [
+    "WordPress"
+  ],
+  "urls": [
+    "https://wordpress.org/"
+  ],
+  "policy": {
+    "url": "https://make.wordpress.org/ai/handbook/ai-guidelines/",
+    "quote": "Tell reviewers when AI wrote or shaped a meaningful part of your contribution, and roughly how.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "Disclose meaningful AI help and label AI-written comments; supervise agents and keep GPLv2-or-later compatibility."
+}

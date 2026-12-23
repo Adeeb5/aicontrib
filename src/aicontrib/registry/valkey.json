@@ -1,0 +1,17 @@
+{
+  "id": "valkey",
+  "name": "Valkey",
+  "preset": "allow",
+  "repos": [
+    "valkey-io/valkey"
+  ],
+  "urls": [
+    "https://valkey.io/"
+  ],
+  "policy": {
+    "url": "https://github.com/valkey-io/valkey/blob/unstable/CONTRIBUTING.md",
+    "quote": "The Valkey project doesn't impose any limitations on the use of AI tooling as long as the contribution meets the quality bar of the project.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "No AI-specific limits: contributors own the quality of what they submit, and the DCO applies."
+}

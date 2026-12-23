@@ -75,6 +75,12 @@ AI_DISCLOSE_PATTERNS = (
     r"\b(?:state|declare|mention)\b[^.\n]{0,40}\b(?:ai|llm)\b",
     r"\b(?:ai|llm|agent)[^.\n]{0,80}disclos",
 )
+AI_TRAILER_FORBID_PATTERNS = (
+    r"skip the ai attribution trailer",
+    r"no (?:ai )?attribution trailer",
+    r"(?:do not|don't|must not|should not) (?:add|include|use)[^.\n]{0,60}(?:assisted-by|co-authored-by)[^.\n]{0,40}(?:trailer|tool)",
+    r"disclosure belongs in the [^.\n]{0,30}description, not (?:in )?the commit",
+)
 AI_TERMS_PATTERNS = (
     r"\bgenerative ai\b",
     r"\b(?:llm|ai)[- ](?:generated|assisted|based)\b",
@@ -211,9 +217,11 @@ def classify_ai_policy(text: str) -> tuple[str | None, list[str]]:
         return "forbid", forbid
     disclose = _matches(text, AI_DISCLOSE_PATTERNS)
     if disclose:
+        if _matches(text, AI_TRAILER_FORBID_PATTERNS):
+            return "disclose-in-body", disclose
         if any(re.search(r"assisted-by", line, re.IGNORECASE) for line in disclose):
             return "assisted-by-trailer", disclose
-        return "disclose-in-body", disclose
+        return "disclose", disclose
     welcome = _matches(text, AI_WELCOME_PATTERNS)
     if welcome:
         return "allow", welcome
@@ -308,7 +316,7 @@ def check_policy_files(client, report: Report) -> None:
     report.suggested_mode = mode if mode in PRESETS else None
     if mode == "forbid":
         report.add("stop", "AI_FORBIDDEN", "The project forbids AI-written contributions: " + evidence[0])
-    elif mode in ("assisted-by-trailer", "disclose-in-body"):
+    elif mode in ("assisted-by-trailer", "disclose", "disclose-in-body"):
         report.add("caution", "AI_DISCLOSURE_REQUIRED", f"AI disclosure rules found (preset {mode}): " + evidence[0])
     elif mode == "allow":
         report.add("info", "AI_WELCOME", "AI-assisted contributions are welcome: " + evidence[0])

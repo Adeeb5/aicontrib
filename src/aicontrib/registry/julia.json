@@ -1,0 +1,17 @@
+{
+  "id": "julia",
+  "name": "Julia",
+  "preset": "disclose",
+  "repos": [
+    "JuliaLang/julia"
+  ],
+  "urls": [
+    "https://julialang.org/"
+  ],
+  "policy": {
+    "url": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+    "quote": "If your pull request contains substantive contributions from a generative AI tool, please disclose so with details, and review all changes before opening.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "Applies to issues, discussions and comments as well; open the PR yourself, not with a tool."
+}

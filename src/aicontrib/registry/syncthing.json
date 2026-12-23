@@ -1,0 +1,17 @@
+{
+  "id": "syncthing",
+  "name": "Syncthing",
+  "preset": "forbid",
+  "repos": [
+    "syncthing/syncthing"
+  ],
+  "urls": [
+    "https://syncthing.net/"
+  ],
+  "policy": {
+    "url": "https://github.com/syncthing/syncthing/blob/main/CONTRIBUTING.md",
+    "quote": "We do not accept contributions that are wholly or mostly AI generated.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "AI-generated issues and comments are rejected; unsolicited PRs from new contributors are generally declined; DCO sign-off required."
+}

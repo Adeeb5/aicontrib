@@ -23,6 +23,13 @@ PRESETS: dict[str, dict] = {
         "require_assisted_by": True,
         "require_body_disclosure": True,
     },
+    "disclose": {
+        "summary": "AI help allowed; disclosure goes in the PR description or PR/issue text, commit trailers are optional (e.g. OpenTelemetry, Caddy, ESLint, Julia, WordPress).",
+        "forbid_ai": False,
+        "forbid_attribution_trailers": False,
+        "require_assisted_by": False,
+        "require_body_disclosure": True,
+    },
     "disclose-in-body": {
         "summary": "AI help allowed; disclosure goes in the PR description and commit trailers must not attribute the tool (e.g. Docker, Moby).",
         "forbid_ai": False,

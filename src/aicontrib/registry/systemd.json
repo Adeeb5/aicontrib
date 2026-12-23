@@ -1,0 +1,17 @@
+{
+  "id": "systemd",
+  "name": "systemd",
+  "preset": "allow",
+  "repos": [
+    "systemd/systemd"
+  ],
+  "urls": [
+    "https://systemd.io/"
+  ],
+  "policy": {
+    "url": "https://github.com/systemd/systemd/blob/main/docs/CONTRIBUTING.md",
+    "quote": "You may use generative AI and LLM tools (\"AI\") to help create contributions, as long as you review and edit what they produce so it follows the project guidelines.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "Do not list AI tools as author or co-author; issues, review comments and mailing-list posts must be written by you; letting an AI agent post gets a warning, then a ban."
+}

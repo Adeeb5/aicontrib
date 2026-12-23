@@ -1,0 +1,17 @@
+{
+  "id": "dns-crypt-doh-server",
+  "name": "DNSCrypt doh-server",
+  "preset": "forbid",
+  "repos": [
+    "DNSCrypt/doh-server"
+  ],
+  "urls": [
+    "https://github.com/DNSCrypt/doh-server"
+  ],
+  "policy": {
+    "url": "https://github.com/DNSCrypt/doh-server/blob/master/AI-POLICY.md",
+    "quote": "We do not accept contributions written by AI.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "AI-generated issues and PRs are closed; suggestions are welcome if explained in your own words."
+}

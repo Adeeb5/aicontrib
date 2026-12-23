@@ -1,0 +1,17 @@
+{
+  "id": "nextcloud",
+  "name": "Nextcloud",
+  "preset": "assisted-by-trailer",
+  "orgs": [
+    "nextcloud"
+  ],
+  "urls": [
+    "https://nextcloud.com/"
+  ],
+  "policy": {
+    "url": "https://github.com/nextcloud/.github/blob/master/AI_POLICY.md",
+    "quote": "For full traceability at the commit level, each commit containing AI-assisted content must include an `Assisted-by:` git trailer:",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "Applies to every repository in the Nextcloud GitHub organization: PR disclosure plus an Assisted-by: commit trailer; no autonomous agents; issues and comments must be written for humans."
+}

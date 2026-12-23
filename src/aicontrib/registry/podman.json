@@ -1,0 +1,17 @@
+{
+  "id": "podman",
+  "name": "Podman Container Tools",
+  "preset": "allow",
+  "orgs": [
+    "podman-container-tools"
+  ],
+  "urls": [
+    "https://podman.io/"
+  ],
+  "policy": {
+    "url": "https://github.com/podman-container-tools/community/blob/main/LLM_POLICY.md",
+    "quote": "You may use LLMs to assist with code, but you're fully responsible for submissions.",
+    "retrieved": "2026-12-23"
+  },
+  "notes": "LLM output may not be used verbatim in issues, comments, PR content, forum or chat posts, or security reports; remove LLM metadata; translation must be clearly stated."
+}
