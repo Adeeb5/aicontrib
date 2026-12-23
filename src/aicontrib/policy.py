@@ -128,6 +128,7 @@ def check(commits: list[Commit], policy: Policy, pr_body: str | None = None) -> 
     """Lint commits (and optionally a PR description) against ``policy``."""
     findings: list[Finding] = []
     body_attrs = find_body_attributions(pr_body or "")
+    body_discloses = body_discloses_ai(pr_body or "")
     ai_declared = False
     assisted_seen = False
 
@@ -202,13 +203,13 @@ def check(commits: list[Commit], policy: Policy, pr_body: str | None = None) -> 
                     )
 
     if policy.forbid_ai:
-        if body_attrs:
+        if body_attrs or body_discloses:
             findings.append(
                 Finding("error", "AI_FORBIDDEN", "The PR description declares AI involvement, which this project forbids.")
             )
         return findings
 
-    if policy.require_assisted_by and not assisted_seen and body_attrs:
+    if policy.require_assisted_by and not assisted_seen and (body_attrs or body_discloses):
         findings.append(
             Finding(
                 "error",

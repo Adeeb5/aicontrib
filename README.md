@@ -15,6 +15,8 @@ rule you picked, and it plugs into pre-commit and GitHub Actions.
   Docker, Moby, Syncthing, DNSCrypt and Valkey.
 - **Never guesses:** a commit with no attribution is not flagged. The tool checks the shape and
   placement of declarations, and reports the gaps you can actually verify.
+- **Specified and measured:** a versioned [specification](SPEC.md), conformance vectors, a labelled
+  detection benchmark and a repository audit command.
 
 ## Install
 
@@ -88,6 +90,46 @@ the project changed its policy. Run it on a schedule to keep the registry honest
 
 To add a project, copy an existing entry in `src/aicontrib/registry/`, quote a sentence from the
 policy verbatim, and run `aicontrib policy verify <id>` before opening the pull request.
+
+## Audit, benchmark and specification
+
+`aicontrib audit` measures how a repository actually declares AI help over a commit range:
+
+```bash
+aicontrib audit HEAD~100..HEAD
+aicontrib audit --mode forbid --json
+```
+
+```
+aicontrib audit: range=HEAD~100..HEAD mode=assisted-by-trailer
+commits: 42 (ignored authors: 3)
+AI declared: 18 (42.9% adoption)
+declared commits passing policy: 15/18 (83.3% compliance)
+commits with no errors: 39/42 (92.9%)
+findings: 3 error(s), 0 warning(s)
+by code: ASSISTED_BY_FORMAT=2, BODY_DISCLOSURE_MISSING=1
+tools: ClaudeCode=10, Codex=4, Copilot=2
+```
+
+It is commit-only: PR descriptions are not available, so body-disclosure checks do not run.
+
+`aicontrib benchmark` scores the detector against the bundled 143-item hand-labelled corpus (60
+commits, 83 PR descriptions; 68 positives, 75 negatives):
+
+```bash
+aicontrib benchmark          # precision/recall/F1 overall, per kind, misclassified list
+aicontrib benchmark --json
+aicontrib benchmark --fail-on-error   # exit 1 on any misclassification
+```
+
+[`SPEC.md`](SPEC.md) is the version 1.0 specification: attribution artifacts, the `Assisted-by:
+Tool:Model` grammar, the five presets, all check codes, audit metrics, benchmark fields and the
+conformance format. The bundled vectors run with:
+
+```bash
+aicontrib conformance         # 47/47 vectors passed
+aicontrib spec                # spec version, presets and check codes
+```
 
 ## Agent-native: MCP server, Claude Code and Codex
 
@@ -193,7 +235,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: Adeeb5/aicontrib@v0.5.0
+      - uses: Adeeb5/aicontrib@v1.0.0
         with:
           # optional: base: origin/main
           strict: "true"
@@ -224,7 +266,7 @@ permissions:
   pull-requests: write       # for the comment input
   security-events: write     # for the sarif input
 # ...
-      - uses: Adeeb5/aicontrib@v0.5.0
+      - uses: Adeeb5/aicontrib@v1.0.0
         with:
           strict: "true"
           comment: "true"    # or run `aicontrib comment --report report.json` yourself
@@ -236,7 +278,7 @@ permissions:
 ```yaml
 repos:
   - repo: https://github.com/Adeeb5/aicontrib
-    rev: v0.5.0
+    rev: v1.0.0
     hooks:
       - id: aicontrib
 ```

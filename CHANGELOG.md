@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.0 - 2026-12-23
+
+- **Specification**: `SPEC.md` documents version 1.0 of the attribution model, the
+  `Assisted-by: Tool:Model` grammar, the five presets, every check code, audit metrics, benchmark
+  fields and the conformance format. `aicontrib spec [--json]` prints the machine-readable summary.
+- **Conformance suite**: 47 vectors in `src/aicontrib/conformance.json` covering detection and
+  policy evaluation, run by `aicontrib conformance [--file PATH] [--json]` (exit 1 on failure).
+- **Detection fixes found by the vectors**: pull request descriptions with blockquoted or bulleted
+  trailers (`> Assisted-by: ...`) are now recognised; `forbid` and `assisted-by-trailer` now treat a
+  prose disclosure in the PR description as a declaration (so `AI_FORBIDDEN` and
+  `ASSISTED_BY_MISSING` fire for prose-only disclosure); the prose detector was rewritten to require
+  an author statement or marker instead of loose keyword co-occurrence.
+- **Benchmark**: 143 hand-labelled items in `src/aicontrib/benchmark/corpus.jsonl` (60 commits, 83
+  PR descriptions; 68 positives, 75 negatives), `aicontrib benchmark [--corpus PATH] [--kind
+  commit|pr-body] [--json] [--fail-on-error]`, scoring precision/recall/F1/accuracy overall, per
+  kind and per category with a misclassified list.
+- **Audit**: `aicontrib audit [range] [--config PATH] [--mode PRESET] [--limit N] [--json] [--strict]`
+  reports AI disclosure adoption, declared-commit compliance, clean rate, findings by code,
+  attributions by kind and tool usage.
+- Tests: 185 (was 158), including conformance, corpus validation, benchmark metrics and audit
+  metrics against a real git repository.
+
 ## 0.5.0 - 2026-12-23
 
 - **Agent-native**: new `aicontrib-mcp` console script, a zero-dependency Model Context Protocol

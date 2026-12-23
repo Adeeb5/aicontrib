@@ -1,0 +1,639 @@
+{
+  "spec_version": "1.0",
+  "vectors": [
+    {
+      "id": "detect/commit-assisted-by-basic",
+      "input": {
+        "commit": "feat: add parser\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "assisted-by",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-assisted-by-tool-model",
+      "input": {
+        "commit": "fix: handle loops\n\nAssisted-by: Copilot:gpt-5\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "assisted-by",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-assisted-by-bare-tool",
+      "input": {
+        "commit": "fix: guard input\n\nAssisted-by: Claude\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "assisted-by",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-assisted-by-malformed",
+      "input": {
+        "commit": "fix: guard input\n\nAssisted-by: Claude:\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "assisted-by",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-assisted-by-human-ignored",
+      "input": {
+        "commit": "fix: review\n\nAssisted-by: Jane Doe <jane@example.com>\n"
+      },
+      "expect": {
+        "commit_attributions": []
+      }
+    },
+    {
+      "id": "detect/commit-coauthor-tool",
+      "input": {
+        "commit": "fix: one\n\nCo-Authored-By: Copilot <x@y>\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "co-author",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-coauthor-human-ignored",
+      "input": {
+        "commit": "fix: one\n\nCo-Authored-By: Jane Doe <j@e>\n"
+      },
+      "expect": {
+        "commit_attributions": []
+      }
+    },
+    {
+      "id": "detect/commit-footer-generated-with",
+      "input": {
+        "commit": "fix: one\n\nGenerated with Claude Code\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "footer",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-footer-emoji",
+      "input": {
+        "commit": "fix: one\n\n\ud83e\udd16 Generated with Codex\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "footer",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-footer-sentence",
+      "input": {
+        "commit": "fix: one\n\nThis patch was AI-assisted.\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "footer",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-negative-plain",
+      "input": {
+        "commit": "fix: update email parser\n"
+      },
+      "expect": {
+        "commit_attributions": []
+      }
+    },
+    {
+      "id": "detect/commit-negative-human-trailer",
+      "input": {
+        "commit": "fix: typo\n\nReviewed-by: Jane Doe <j@e>\n"
+      },
+      "expect": {
+        "commit_attributions": []
+      }
+    },
+    {
+      "id": "detect/commit-trailer-continuation",
+      "input": {
+        "commit": "fix: long\n\nAssisted-by: ClaudeCode:\n claude-sonnet-4-5\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "assisted-by",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-key-variant",
+      "input": {
+        "commit": "feat: one\n\nAI-Assisted-By: Copilot\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "assisted-by",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/commit-multiple-attributions",
+      "input": {
+        "commit": "feat: one\n\nAssisted-by: Cursor:gpt-5\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
+      },
+      "expect": {
+        "commit_attributions": [
+          [
+            "assisted-by",
+            true
+          ],
+          [
+            "co-author",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/pr-body-prose-used",
+      "input": {
+        "pr_body": "I used Claude to draft the tests."
+      },
+      "expect": {
+        "discloses": true,
+        "body_attributions": []
+      }
+    },
+    {
+      "id": "detect/pr-body-prose-with-help",
+      "input": {
+        "pr_body": "I wrote this with Gemini's help."
+      },
+      "expect": {
+        "discloses": true
+      }
+    },
+    {
+      "id": "detect/pr-body-prose-tool-helped",
+      "input": {
+        "pr_body": "Claude helped me with the migration script."
+      },
+      "expect": {
+        "discloses": true
+      }
+    },
+    {
+      "id": "detect/pr-body-negative-feature",
+      "input": {
+        "pr_body": "This PR adds an AI-powered feature with unit tests."
+      },
+      "expect": {
+        "discloses": false,
+        "body_attributions": []
+      }
+    },
+    {
+      "id": "detect/pr-body-negative-generated-fields",
+      "input": {
+        "pr_body": "Update helper to handle AI-generated field names from the API."
+      },
+      "expect": {
+        "discloses": false
+      }
+    },
+    {
+      "id": "detect/pr-body-negative-cursor",
+      "input": {
+        "pr_body": "Checks for cursor position bounds."
+      },
+      "expect": {
+        "discloses": false
+      }
+    },
+    {
+      "id": "detect/pr-body-negative-assistant-ui",
+      "input": {
+        "pr_body": "This change improves the assistant UI layout."
+      },
+      "expect": {
+        "discloses": false
+      }
+    },
+    {
+      "id": "detect/pr-body-trailer",
+      "input": {
+        "pr_body": "Assisted-by: ClaudeCode:claude-sonnet-4-5"
+      },
+      "expect": {
+        "discloses": true,
+        "body_attributions": [
+          [
+            "assisted-by",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/pr-body-trailer-malformed",
+      "input": {
+        "pr_body": "Assisted-by: Claude:"
+      },
+      "expect": {
+        "discloses": true,
+        "body_attributions": [
+          [
+            "assisted-by",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/pr-body-trailer-human-ignored",
+      "input": {
+        "pr_body": "Assisted-by: Jane Doe"
+      },
+      "expect": {
+        "discloses": false,
+        "body_attributions": []
+      }
+    },
+    {
+      "id": "detect/pr-body-blockquote",
+      "input": {
+        "pr_body": "> Assisted-by: Codex:gpt-5.2"
+      },
+      "expect": {
+        "discloses": true,
+        "body_attributions": [
+          [
+            "assisted-by",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/pr-body-coauthor",
+      "input": {
+        "pr_body": "Co-Authored-By: Claude <noreply@anthropic.com>"
+      },
+      "expect": {
+        "discloses": true,
+        "body_attributions": [
+          [
+            "co-author",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "detect/pr-body-footer",
+      "input": {
+        "pr_body": "Generated with Codex"
+      },
+      "expect": {
+        "discloses": true,
+        "body_attributions": [
+          [
+            "footer",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/allow-clean",
+      "input": {
+        "preset": "allow",
+        "commit": "fix: typo\n",
+        "pr_body": "Fixes #1."
+      },
+      "expect": {
+        "findings": []
+      }
+    },
+    {
+      "id": "policy/allow-ai-ok",
+      "input": {
+        "preset": "allow",
+        "commit": "fix: one\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n",
+        "pr_body": "Assisted-by: ClaudeCode:claude-sonnet-4-5"
+      },
+      "expect": {
+        "findings": []
+      }
+    },
+    {
+      "id": "policy/assisted-by-compliant",
+      "input": {
+        "preset": "assisted-by-trailer",
+        "commit": "fix: one\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n",
+        "pr_body": "Assisted-by: ClaudeCode:claude-sonnet-4-5"
+      },
+      "expect": {
+        "findings": []
+      }
+    },
+    {
+      "id": "policy/assisted-by-missing-body",
+      "input": {
+        "preset": "assisted-by-trailer",
+        "commit": "fix: one\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n",
+        "pr_body": "Fixes #1."
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "BODY_DISCLOSURE_MISSING"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/assisted-by-footer-no-trailer",
+      "input": {
+        "preset": "assisted-by-trailer",
+        "commit": "fix: one\n\nGenerated with Claude Code\n",
+        "pr_body": ""
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "ASSISTED_BY_MISSING"
+          ],
+          [
+            "error",
+            "BODY_DISCLOSURE_MISSING"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/assisted-by-malformed",
+      "input": {
+        "preset": "assisted-by-trailer",
+        "commit": "fix: one\n\nAssisted-by: Claude:\n",
+        "pr_body": "Assisted-by: Claude:"
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "ASSISTED_BY_FORMAT"
+          ],
+          [
+            "warning",
+            "ASSISTED_BY_FORMAT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/assisted-by-body-prose-no-trailer",
+      "input": {
+        "preset": "assisted-by-trailer",
+        "commit": "fix: one\n",
+        "pr_body": "I used Claude to draft this."
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "ASSISTED_BY_MISSING"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/disclose-ok-without-trailer",
+      "input": {
+        "preset": "disclose",
+        "commit": "fix: one\n",
+        "pr_body": "I used Claude."
+      },
+      "expect": {
+        "findings": []
+      }
+    },
+    {
+      "id": "policy/disclose-missing-body",
+      "input": {
+        "preset": "disclose",
+        "commit": "fix: one\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n",
+        "pr_body": "Fixes #2."
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "BODY_DISCLOSURE_MISSING"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/disclose-malformed-warning",
+      "input": {
+        "preset": "disclose",
+        "commit": "fix: one\n\nAssisted-by: Claude:\n",
+        "pr_body": "Assisted-by: Claude:"
+      },
+      "expect": {
+        "findings": [
+          [
+            "warning",
+            "ASSISTED_BY_FORMAT"
+          ],
+          [
+            "warning",
+            "ASSISTED_BY_FORMAT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/disclose-missing-body-no-commit-ai",
+      "input": {
+        "preset": "disclose",
+        "commit": "fix: one\n",
+        "pr_body": "Fixes #2."
+      },
+      "expect": {
+        "findings": []
+      }
+    },
+    {
+      "id": "policy/disclose-in-body-trailer-forbidden",
+      "input": {
+        "preset": "disclose-in-body",
+        "commit": "fix: one\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n",
+        "pr_body": "I used Claude."
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "TRAILER_NOT_ALLOWED"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/disclose-in-body-missing-body",
+      "input": {
+        "preset": "disclose-in-body",
+        "commit": "fix: one\n\nCo-Authored-By: Copilot <x@y>\n",
+        "pr_body": "Fixes #1."
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "BODY_DISCLOSURE_MISSING"
+          ],
+          [
+            "error",
+            "TRAILER_NOT_ALLOWED"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/forbid-commit",
+      "input": {
+        "preset": "forbid",
+        "commit": "fix: one\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n"
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "AI_FORBIDDEN"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/forbid-body-prose",
+      "input": {
+        "preset": "forbid",
+        "commit": "fix: one\n",
+        "pr_body": "I used Claude to draft this."
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "AI_FORBIDDEN"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy/forbid-clean",
+      "input": {
+        "preset": "forbid",
+        "commit": "fix: one\n",
+        "pr_body": "Fixes #1."
+      },
+      "expect": {
+        "findings": []
+      }
+    },
+    {
+      "id": "policy/ignore-author",
+      "input": {
+        "preset": "assisted-by-trailer",
+        "policy": {
+          "ignore_authors": [
+            "[bot]"
+          ]
+        },
+        "author": "dependabot[bot] <bot@example.com>",
+        "commit": "fix: one\n\nAssisted-by: Claude:opus\n",
+        "pr_body": ""
+      },
+      "expect": {
+        "findings": []
+      }
+    },
+    {
+      "id": "policy/assisted-by-two-commits",
+      "input": {
+        "preset": "assisted-by-trailer",
+        "commits": [
+          "fix: one\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n",
+          "fix: two\n"
+        ],
+        "pr_body": "I used Claude."
+      },
+      "expect": {
+        "findings": []
+      }
+    },
+    {
+      "id": "policy/forbid-two-commits",
+      "input": {
+        "preset": "forbid",
+        "commits": [
+          "fix: one\n\nAssisted-by: Claude:opus\n",
+          "fix: two\n"
+        ]
+      },
+      "expect": {
+        "findings": [
+          [
+            "error",
+            "AI_FORBIDDEN"
+          ]
+        ]
+      }
+    }
+  ]
+}

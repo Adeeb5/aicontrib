@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aicontrib"
-version = "0.5.0"
+version = "1.0.0"
 description = "Lint AI disclosures in commits and pull requests against your project's AI contribution policy."
 readme = "README.md"
 license = "MIT"

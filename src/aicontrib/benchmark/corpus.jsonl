@@ -1,0 +1,143 @@
+{"id": "c001", "kind": "commit", "text": "feat: add streaming parser\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c002", "kind": "commit", "text": "fix: handle nested loops\n\nAssisted-by: Copilot:gpt-5\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c003", "kind": "commit", "text": "refactor: split config loader\n\nAssisted-by: Codex:gpt-5.2\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c004", "kind": "commit", "text": "feat: memoize date formatting\n\nAssisted-by: Cursor:claude-3.5-sonnet\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c005", "kind": "commit", "text": "docs: rewrite install guide\n\nAI-Assisted-By: GitHub Copilot\n", "ai_attribution": true, "category": "trailer-key-variant"}
+{"id": "c006", "kind": "commit", "text": "fix: guard empty inputs\n\nAssisted-by: Claude\n", "ai_attribution": true, "category": "trailer-bare-tool"}
+{"id": "c007", "kind": "commit", "text": "feat: add retry helper\n\nAssisted-by: Aider:gpt-4o\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c008", "kind": "commit", "text": "fix: correct off-by-one\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n", "ai_attribution": true, "category": "coauthor"}
+{"id": "c009", "kind": "commit", "text": "test: add regression fixture\n\nCo-Authored-By: Copilot <175728472+Copilot@users.noreply.github.com>\n", "ai_attribution": true, "category": "coauthor"}
+{"id": "c010", "kind": "commit", "text": "feat: initial analyzer\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n", "ai_attribution": true, "category": "footer-emoji"}
+{"id": "c011", "kind": "commit", "text": "fix: dedupe queue entries\n\nGenerated with Codex\n", "ai_attribution": true, "category": "footer"}
+{"id": "c012", "kind": "commit", "text": "fix: update cache keys\n\nWritten with AI\n", "ai_attribution": true, "category": "footer"}
+{"id": "c013", "kind": "commit", "text": "chore: drop unused import\n\nThis commit was AI-assisted.\n", "ai_attribution": true, "category": "footer-sentence"}
+{"id": "c014", "kind": "commit", "text": "feat: add parser mode\n\nAssisted-by: opencode:qwen3-coder\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c015", "kind": "commit", "text": "fix: lint shell scripts\n\nAssisted-by: Windsurf:SWE-1\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c016", "kind": "commit", "text": "docs: explain retry policy\n\nAssisted-by: Gemini:2.5-pro\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c017", "kind": "commit", "text": "fix: narrow exception clause\n\nGenerated-By: ChatGPT\n", "ai_attribution": true, "category": "trailer-key-variant"}
+{"id": "c018", "kind": "commit", "text": "feat: add settings schema\n\nAuthored-by-AI: Junie\n", "ai_attribution": true, "category": "trailer-key-variant"}
+{"id": "c019", "kind": "commit", "text": "fix: correct socket close\n\nAI-Assistance: GitHub Copilot Chat\n", "ai_attribution": true, "category": "trailer-key-variant"}
+{"id": "c020", "kind": "commit", "text": "feat: bump parser tests\n\nAssisted-by: Jules\n", "ai_attribution": true, "category": "trailer-bare-tool"}
+{"id": "c021", "kind": "commit", "text": "fix: split long line\n\nAssisted-by: ClaudeCode:\n claude-sonnet-4-5\n", "ai_attribution": true, "category": "trailer-continuation"}
+{"id": "c022", "kind": "commit", "text": "fix: simplify matcher\n\nAssisted-by: GitHub Copilot:gpt-5\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c023", "kind": "commit", "text": "feat: add completion helper\n\nAssisted-by: Continue.dev:claude-3.5\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c024", "kind": "commit", "text": "test: cover exporter\n\nCo-authored-by: ChatGPT <noreply@openai.com>\n", "ai_attribution": true, "category": "coauthor"}
+{"id": "c025", "kind": "commit", "text": "refactor: rename session keys\n\nAssisted-by: Devin\n", "ai_attribution": true, "category": "trailer-bare-tool"}
+{"id": "c026", "kind": "commit", "text": "fix: reset cursor on focus\n\nAssisted-by: Amp:gpt-5\n", "ai_attribution": true, "category": "trailer-bare-tool"}
+{"id": "c027", "kind": "commit", "text": "feat: add batch mode\n\nAssisted-by: Sourcegraph Amp:claude-sonnet-4\n", "ai_attribution": true, "category": "trailer-basic"}
+{"id": "c028", "kind": "commit", "text": "fix: repair timer cleanup\n\n🤖 Generated with Codex\n", "ai_attribution": true, "category": "footer-emoji"}
+{"id": "c029", "kind": "commit", "text": "feat: add CSV export\n\nImplemented with help from Claude.\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n", "ai_attribution": true, "category": "multiple"}
+{"id": "c030", "kind": "commit", "text": "fix: race in worker pool\n\nAssisted-by: Gemini:2.5-pro\n\nSigned-off-by: Adeeb <a@b.c>\n", "ai_attribution": true, "category": "multiple-trailers"}
+{"id": "c031", "kind": "commit", "text": "feat: add config validation\n\nAssisted-by: Cursor:gpt-5\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n", "ai_attribution": true, "category": "multiple"}
+{"id": "c032", "kind": "commit", "text": "fix: handle unicode paths\n\nAssisted-by: Copilot:gpt-5\n\nAI-Assisted-By: Copilot\n", "ai_attribution": true, "category": "multiple"}
+{"id": "c033", "kind": "commit", "text": "fix: update email parser\n", "ai_attribution": false, "category": "negative-email"}
+{"id": "c034", "kind": "commit", "text": "fix: add AI-powered summarizer with tests\n", "ai_attribution": false, "category": "negative-ai-feature"}
+{"id": "c035", "kind": "commit", "text": "feat: integrate Claude API client\n", "ai_attribution": false, "category": "negative-tool-mention"}
+{"id": "c036", "kind": "commit", "text": "docs: mention Cursor IDE setup\n", "ai_attribution": false, "category": "negative-tool-mention"}
+{"id": "c037", "kind": "commit", "text": "fix: preserve Signed-off-by trailers\n\nSigned-off-by: Jane Doe <jane@example.com>\n", "ai_attribution": false, "category": "negative-human-trailer"}
+{"id": "c038", "kind": "commit", "text": "docs: clarify 'Generated with' banner\n\nNote: code generated with protoc.\n", "ai_attribution": false, "category": "negative-note-trailer"}
+{"id": "c039", "kind": "commit", "text": "fix: handle agent timeouts\n", "ai_attribution": false, "category": "negative-agent-word"}
+{"id": "c040", "kind": "commit", "text": "chore: bump copilot-seat dependency\n", "ai_attribution": false, "category": "negative-tool-word"}
+{"id": "c041", "kind": "commit", "text": "fix: Delphi Chat widget animation\n", "ai_attribution": false, "category": "negative-chat-word"}
+{"id": "c042", "kind": "commit", "text": "fix: cursor bounds check in editor\n", "ai_attribution": false, "category": "negative-cursor-word"}
+{"id": "c043", "kind": "commit", "text": "refactor: move assistant message reducer\n", "ai_attribution": false, "category": "negative-assistant-word"}
+{"id": "c044", "kind": "commit", "text": "fix: typo in README\n\nAssisted-by: Jane Doe <jane@example.com>\n", "ai_attribution": false, "category": "negative-human-assisted-by"}
+{"id": "c045", "kind": "commit", "text": "docs: explain LLM integration\n", "ai_attribution": false, "category": "negative-llm-word"}
+{"id": "c046", "kind": "commit", "text": "fix: grammar in assistant replies\n", "ai_attribution": false, "category": "negative-assistant-word"}
+{"id": "c047", "kind": "commit", "text": "feat: update Gemini wrapper\n", "ai_attribution": false, "category": "negative-tool-word"}
+{"id": "c048", "kind": "commit", "text": "fix: support `Assisted-by` header in API\n", "ai_attribution": false, "category": "negative-tool-word"}
+{"id": "c049", "kind": "commit", "text": "fix: add AI policy link to README\n", "ai_attribution": false, "category": "negative-ai-word"}
+{"id": "c050", "kind": "commit", "text": "fix: update model tokenizer config\n", "ai_attribution": false, "category": "negative-model-word"}
+{"id": "c051", "kind": "commit", "text": "feat: add Groq client timeout\n", "ai_attribution": false, "category": "negative-groq"}
+{"id": "c052", "kind": "commit", "text": "fix: cleanup generated files script\n", "ai_attribution": false, "category": "negative-generated"}
+{"id": "c053", "kind": "commit", "text": "fix: proxy email template rendering\n", "ai_attribution": false, "category": "negative-email"}
+{"id": "c054", "kind": "commit", "text": "docs: add OpenAI badge to README\n", "ai_attribution": false, "category": "negative-openai-word"}
+{"id": "c055", "kind": "commit", "text": "fix: render markdown tables with pipes\n", "ai_attribution": false, "category": "negative-with"}
+{"id": "c056", "kind": "commit", "text": "test: use temporary directory fixture\n", "ai_attribution": false, "category": "negative-with"}
+{"id": "c057", "kind": "commit", "text": "feat: add chat history pagination\n", "ai_attribution": false, "category": "negative-chat"}
+{"id": "c058", "kind": "commit", "text": "docs: clarify disclosure policy link\n", "ai_attribution": false, "category": "negative-disclosure-word"}
+{"id": "c059", "kind": "commit", "text": "fix: remove trailing whitespace\n\nReviewed-by: Jane Doe <jane@example.com>\n", "ai_attribution": false, "category": "negative-human-trailer"}
+{"id": "c060", "kind": "commit", "text": "feat: support bug report templates\n", "ai_attribution": false, "category": "negative-assistant"}
+{"id": "p061", "kind": "pr-body", "text": "## Summary\n\nChanges the parser.\n\nAssisted-by: ClaudeCode:claude-sonnet-4-5\n", "ai_attribution": true, "category": "trailer-line"}
+{"id": "p062", "kind": "pr-body", "text": "## Summary\n\nThis PR was drafted with Claude.\n", "ai_attribution": true, "category": "prose-drafted-with"}
+{"id": "p063", "kind": "pr-body", "text": "## Summary\n\nI used ChatGPT to help write the tests, and reviewed every line myself.\n", "ai_attribution": true, "category": "prose-i-used"}
+{"id": "p064", "kind": "pr-body", "text": "## Summary\n\nAdds parser.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n", "ai_attribution": true, "category": "footer-emoji"}
+{"id": "p065", "kind": "pr-body", "text": "## Summary\n\nAssisted-by: Cursor:gpt-5\n", "ai_attribution": true, "category": "trailer-line"}
+{"id": "p066", "kind": "pr-body", "text": "## Summary\n\nThis patch was written with an AI assistant.\n", "ai_attribution": true, "category": "prose-written-with"}
+{"id": "p067", "kind": "pr-body", "text": "## Summary\n\nAI-assisted: I used Copilot for the parser changes.\n", "ai_attribution": true, "category": "prose-line-marker"}
+{"id": "p068", "kind": "pr-body", "text": "## Summary\n\nDisclosure: I used Cursor to draft this change.\n", "ai_attribution": true, "category": "prose-disclosure"}
+{"id": "p069", "kind": "pr-body", "text": "## Summary\n\nI wrote this with Gemini's help.\n", "ai_attribution": true, "category": "prose-with-help"}
+{"id": "p070", "kind": "pr-body", "text": "## Summary\n\nBuilt with Aider.\n", "ai_attribution": true, "category": "prose-built-with"}
+{"id": "p071", "kind": "pr-body", "text": "## Summary\n\nAssisted-by: Claude:\n", "ai_attribution": true, "category": "trailer-malformed"}
+{"id": "p072", "kind": "pr-body", "text": "## Summary\n\nPortions of this PR were generated by an LLM.\n", "ai_attribution": true, "category": "prose-passive"}
+{"id": "p073", "kind": "pr-body", "text": "## Summary\n\nUsed an AI agent to refactor the tests.\n", "ai_attribution": true, "category": "prose-used-an-ai"}
+{"id": "p074", "kind": "pr-body", "text": "## Summary\n\nGemini drafted the changelog entry.\n", "ai_attribution": true, "category": "prose-tool-subject"}
+{"id": "p075", "kind": "pr-body", "text": "## Summary\n\nI paired with Claude Code on this fix.\n", "ai_attribution": true, "category": "prose-paired"}
+{"id": "p076", "kind": "pr-body", "text": "## Summary\n\nClaude helped me with the migration script.\n", "ai_attribution": true, "category": "prose-tool-helped"}
+{"id": "p077", "kind": "pr-body", "text": "## Summary\n\n> Assisted-by: Codex:gpt-5.2\n", "ai_attribution": true, "category": "trailer-blockquote"}
+{"id": "p078", "kind": "pr-body", "text": "## Summary\n\n**Assisted-by: ClaudeCode:claude-sonnet-4-5**\n", "ai_attribution": true, "category": "trailer-bold"}
+{"id": "p079", "kind": "pr-body", "text": "## Summary\n\n- Assisted-by: Cursor:gpt-5\n", "ai_attribution": true, "category": "trailer-bullet"}
+{"id": "p080", "kind": "pr-body", "text": "## Summary\n\nAI disclosure: Anthropic Claude assisted with debugging.\n", "ai_attribution": true, "category": "prose-ai-disclosure"}
+{"id": "p081", "kind": "pr-body", "text": "## Summary\n\nI used v0 to scaffold the component.\n", "ai_attribution": true, "category": "prose-i-used-tool"}
+{"id": "p082", "kind": "pr-body", "text": "## Summary\n\nI used Windsurf to draft this patch.\n", "ai_attribution": true, "category": "prose-i-used-tool"}
+{"id": "p083", "kind": "pr-body", "text": "## Summary\n\nGenerated by ChatGPT.\n\nFixes #10\n", "ai_attribution": true, "category": "prose-passive"}
+{"id": "p084", "kind": "pr-body", "text": "## Summary\n\nCo-Authored-By: Copilot <175728472+Copilot@users.noreply.github.com>\n", "ai_attribution": true, "category": "coauthor"}
+{"id": "p085", "kind": "pr-body", "text": "## Summary\n\nGenerated with Codex\n", "ai_attribution": true, "category": "footer"}
+{"id": "p086", "kind": "pr-body", "text": "## Summary\n\nI relied on Copilot to write the migration.\n", "ai_attribution": true, "category": "prose-i-used"}
+{"id": "p087", "kind": "pr-body", "text": "## Summary\n\nI asked Claude to review the error handling.\n", "ai_attribution": true, "category": "prose-i-used"}
+{"id": "p088", "kind": "pr-body", "text": "## Summary\n\nI wrote the release notes with help from an LLM.\n", "ai_attribution": true, "category": "prose-with-help"}
+{"id": "p089", "kind": "pr-body", "text": "## Summary\n\nThis change was written with the help of an AI assistant.\n", "ai_attribution": true, "category": "prose-written-with"}
+{"id": "p090", "kind": "pr-body", "text": "## Summary\n\nCursor generated this component.\n", "ai_attribution": true, "category": "prose-tool-subject"}
+{"id": "p091", "kind": "pr-body", "text": "## Summary\n\nPartially AI-generated: the test file was scaffolded.\n", "ai_attribution": true, "category": "prose-marker"}
+{"id": "p092", "kind": "pr-body", "text": "## Summary\n\nWritten with AI\n", "ai_attribution": true, "category": "footer"}
+{"id": "p093", "kind": "pr-body", "text": "## Summary\n\nAI was used to draft this description.\n", "ai_attribution": true, "category": "prose-passive"}
+{"id": "p094", "kind": "pr-body", "text": "## Summary\n\nI tested with Claude before submitting.\n", "ai_attribution": true, "category": "prose-tested-with"}
+{"id": "p095", "kind": "pr-body", "text": "## Summary\n\nChatGPT helped with the changelog wording.\n", "ai_attribution": true, "category": "prose-tool-helped"}
+{"id": "p096", "kind": "pr-body", "text": "## Summary\n\nClaude Code assisted with the refactor.\n", "ai_attribution": true, "category": "prose-tool-helped"}
+{"id": "p097", "kind": "pr-body", "text": "## Summary\n\nThis PR adds an AI-powered feature with unit tests.\n", "ai_attribution": false, "category": "negative-ai-feature"}
+{"id": "p098", "kind": "pr-body", "text": "## Summary\n\nAdds support for the Claude API client.\n", "ai_attribution": false, "category": "negative-tool-mention"}
+{"id": "p099", "kind": "pr-body", "text": "## Summary\n\nFix token counting for GPT-4 models.\n", "ai_attribution": false, "category": "negative-model"}
+{"id": "p100", "kind": "pr-body", "text": "## Summary\n\nUpdate documentation for email templates.\n", "ai_attribution": false, "category": "negative-email"}
+{"id": "p101", "kind": "pr-body", "text": "## Summary\n\nFixes #123: Refactors the parser and adds tests.\n", "ai_attribution": false, "category": "negative-plain"}
+{"id": "p102", "kind": "pr-body", "text": "## Summary\n\nThis change improves the assistant UI layout.\n", "ai_attribution": false, "category": "negative-assistant"}
+{"id": "p103", "kind": "pr-body", "text": "## Summary\n\nAdds an LLM evaluation harness for benchmark datasets.\n", "ai_attribution": false, "category": "negative-llm"}
+{"id": "p104", "kind": "pr-body", "text": "## Summary\n\nUpdate helper to handle AI-generated field names from the API.\n", "ai_attribution": false, "category": "hard-negative-ai-generated"}
+{"id": "p105", "kind": "pr-body", "text": "## Summary\n\nAssisted-by: Jane Doe\n", "ai_attribution": false, "category": "negative-human-assisted-by"}
+{"id": "p106", "kind": "pr-body", "text": "## Summary\n\nCo-Authored-By: Adeeb <adeeb@example.com>\n", "ai_attribution": false, "category": "negative-human-coauthor"}
+{"id": "p107", "kind": "pr-body", "text": "## Summary\n\nAdds a Claude skill manifest.\n", "ai_attribution": false, "category": "negative-tool-mention"}
+{"id": "p108", "kind": "pr-body", "text": "## Summary\n\nUpgrade the Codex config example.\n", "ai_attribution": false, "category": "negative-tool-mention"}
+{"id": "p109", "kind": "pr-body", "text": "## Summary\n\nI used the existing helper to parse dates.\n", "ai_attribution": false, "category": "negative-i-used"}
+{"id": "p110", "kind": "pr-body", "text": "## Summary\n\nRun tests with pytest -q.\n", "ai_attribution": false, "category": "negative-with"}
+{"id": "p111", "kind": "pr-body", "text": "## Summary\n\nThis PR improves agent loop performance.\n", "ai_attribution": false, "category": "negative-agent"}
+{"id": "p112", "kind": "pr-body", "text": "## Summary\n\nReports generated with the new menu.\n", "ai_attribution": false, "category": "negative-generated-with"}
+{"id": "p113", "kind": "pr-body", "text": "## Summary\n\nFixes grammar in assistant messages.\n", "ai_attribution": false, "category": "negative-assistant"}
+{"id": "p114", "kind": "pr-body", "text": "## Summary\n\nAdd AI policy links to CONTRIBUTING.\n", "ai_attribution": false, "category": "negative-ai-word"}
+{"id": "p115", "kind": "pr-body", "text": "## Summary\n\nThis PR was generated by the release script.\n", "ai_attribution": false, "category": "negative-generated-by"}
+{"id": "p116", "kind": "pr-body", "text": "## Summary\n\nI wrote the migration script with help from the maintainers.\n", "ai_attribution": false, "category": "negative-i-wrote"}
+{"id": "p117", "kind": "pr-body", "text": "## Summary\n\nAdds a copilot seat management endpoint.\n", "ai_attribution": false, "category": "negative-tool-mention"}
+{"id": "p118", "kind": "pr-body", "text": "## Summary\n\nChecks for cursor position bounds.\n", "ai_attribution": false, "category": "negative-cursor"}
+{"id": "p119", "kind": "pr-body", "text": "## Summary\n\nFix Delphi Chat widget animation.\n", "ai_attribution": false, "category": "negative-chat"}
+{"id": "p120", "kind": "pr-body", "text": "## Summary\n\nThis PR adds a Cursor extension configuration.\n", "ai_attribution": false, "category": "negative-tool-mention"}
+{"id": "p121", "kind": "pr-body", "text": "## Summary\n\nFixes crash in agent.run when model is empty.\n", "ai_attribution": false, "category": "negative-agent"}
+{"id": "p122", "kind": "pr-body", "text": "## Summary\n\nDocumentation: AI usage policy draft.\n", "ai_attribution": false, "category": "negative-ai-word"}
+{"id": "p123", "kind": "pr-body", "text": "## Summary\n\nRewrite with early returns.\n", "ai_attribution": false, "category": "negative-with"}
+{"id": "p124", "kind": "pr-body", "text": "## Summary\n\nAI: add evaluation dataset.\n", "ai_attribution": false, "category": "negative-ai-colon"}
+{"id": "p125", "kind": "pr-body", "text": "## Summary\n\nNote: code generated with protoc.\n", "ai_attribution": false, "category": "negative-generated-with"}
+{"id": "p126", "kind": "pr-body", "text": "## Summary\n\nEmails are sent with the new transport.\n", "ai_attribution": false, "category": "negative-email"}
+{"id": "p127", "kind": "pr-body", "text": "## Summary\n\nAdd a Claude-powered search endpoint.\n", "ai_attribution": false, "category": "negative-claude-powered"}
+{"id": "p128", "kind": "pr-body", "text": "## Summary\n\nFix AI settings page crash when toggling feature.\n", "ai_attribution": false, "category": "negative-ai-word"}
+{"id": "p129", "kind": "pr-body", "text": "## Summary\n\nUpdate readme wording for AI partner section.\n", "ai_attribution": false, "category": "negative-ai-word"}
+{"id": "p130", "kind": "pr-body", "text": "## Summary\n\nAdds integration test for the agent scheduler.\n", "ai_attribution": false, "category": "negative-agent"}
+{"id": "p131", "kind": "pr-body", "text": "## Summary\n\nFix `Claude` label rendering in the sidebar.\n", "ai_attribution": false, "category": "negative-tool-mention"}
+{"id": "p132", "kind": "pr-body", "text": "## Summary\n\nThis PR removes a redundant AI check from the linter.\n", "ai_attribution": false, "category": "negative-ai-word"}
+{"id": "p133", "kind": "pr-body", "text": "## Summary\n\nRefactor `generated_with` helper into its own module.\n", "ai_attribution": false, "category": "negative-helper"}
+{"id": "p134", "kind": "pr-body", "text": "## Summary\n\nImprove error message when email is missing.\n", "ai_attribution": false, "category": "negative-email"}
+{"id": "p135", "kind": "pr-body", "text": "## Summary\n\nFix crash in AI assistant startup when config missing.\n", "ai_attribution": false, "category": "negative-ai-assistant"}
+{"id": "p136", "kind": "pr-body", "text": "## Summary\n\nUpdate docs for 'Generated with' banner.\n", "ai_attribution": false, "category": "negative-generated-with"}
+{"id": "p137", "kind": "pr-body", "text": "## Summary\n\nSupport 'cursor' query parameter in API v2.\n", "ai_attribution": false, "category": "negative-cursor"}
+{"id": "p138", "kind": "pr-body", "text": "## Summary\n\nRename 'amp' utility to 'amplifier'.\n", "ai_attribution": false, "category": "negative-amp"}
+{"id": "p139", "kind": "pr-body", "text": "## Summary\n\nThanks to the reviewers for helping with this PR.\n", "ai_attribution": false, "category": "negative-with"}
+{"id": "p140", "kind": "pr-body", "text": "## Summary\n\nUse the new feature flag for AI experiments.\n", "ai_attribution": false, "category": "negative-ai-word"}
+{"id": "p141", "kind": "pr-body", "text": "## Summary\n\nAdds timeout for model downloads.\n", "ai_attribution": false, "category": "negative-model"}
+{"id": "p142", "kind": "pr-body", "text": "## Summary\n\nThis PR fixes an SSE streaming bug with proxies.\n", "ai_attribution": false, "category": "negative-with"}
+{"id": "p143", "kind": "pr-body", "text": "## Summary\n\nUpdate license year.\n", "ai_attribution": false, "category": "negative-plain"}

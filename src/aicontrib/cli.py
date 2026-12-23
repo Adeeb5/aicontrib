@@ -10,11 +10,14 @@ from pathlib import Path
 
 from . import __version__, registry
 from . import sarif as sarif_mod
+from .audit import cmd_audit
+from .benchmark import cmd_benchmark
 from .comment import cmd_comment
 from .detect import Commit, parse_trailers
 from .gitio import default_range, normalize_range, read_commits
 from .policy import PRESETS, Finding, Policy, check
 from .preflight import GitHubClient, format_report, parse_repo, run_preflight
+from .spec import cmd_conformance, cmd_spec
 
 
 def _pr_body_from_env() -> str | None:
@@ -368,6 +371,31 @@ def build_parser() -> argparse.ArgumentParser:
     cm.add_argument("--repo", help="owner/repo (default: $GITHUB_REPOSITORY)")
     cm.add_argument("--token", help="GitHub token (default: $GITHUB_TOKEN)")
     cm.set_defaults(func=cmd_comment)
+
+    au = sub.add_parser("audit", help="audit a commit range for AI disclosure adoption and compliance")
+    au.add_argument("range", nargs="?", help="git revision range (default: HEAD, the whole history reachable from it)")
+    au.add_argument("--config", help="path to .aicontrib.toml")
+    au.add_argument("--mode", choices=list(PRESETS), help="override the configured preset")
+    au.add_argument("--limit", type=int, help="audit only the newest N commits in the range")
+    au.add_argument("--json", action="store_true", help="machine readable output")
+    au.add_argument("--strict", action="store_true", help="exit 1 when any error findings are present")
+    au.set_defaults(func=cmd_audit)
+
+    bm = sub.add_parser("benchmark", help="score the detector against the labelled benchmark corpus")
+    bm.add_argument("--corpus", help="JSONL corpus path (default: bundled corpus)")
+    bm.add_argument("--kind", choices=["commit", "pr-body"], help="evaluate only one input kind")
+    bm.add_argument("--json", action="store_true", help="machine readable output")
+    bm.add_argument("--fail-on-error", action="store_true", help="exit 1 if any item is misclassified")
+    bm.set_defaults(func=cmd_benchmark)
+
+    cf = sub.add_parser("conformance", help="run the specification conformance vectors")
+    cf.add_argument("--file", help="path to an alternative conformance vector JSON file")
+    cf.add_argument("--json", action="store_true", help="machine readable output")
+    cf.set_defaults(func=cmd_conformance)
+
+    sp = sub.add_parser("spec", help="show the specification version, presets and check codes")
+    sp.add_argument("--json", action="store_true", help="machine readable output")
+    sp.set_defaults(func=cmd_spec)
     return p
 
 
